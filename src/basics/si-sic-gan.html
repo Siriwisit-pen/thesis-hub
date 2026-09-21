@@ -1,0 +1,1284 @@
+<title>Si, SiC, GaN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#F3F3F7;
+  --surface:#FFFFFF;
+  --surface-2:#EAEAF1;
+  --ink:#15161E;
+  --ink-2:#414458;
+  --ink-3:#6E7288;
+  --line:#D8D9E3;
+  --line-2:#C3C5D4;
+  --indigo:#414FA0;
+  --indigo-soft:#E5E7F5;
+  --indigo-deep:#2C3778;
+  --bronze:#96631A;
+  --bronze-soft:#F7EEDC;
+  --alert:#A33636;
+  --alert-soft:#F8E6E6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#101118;
+    --surface:#171923;
+    --surface-2:#1E2130;
+    --ink:#E8E9F1;
+    --ink-2:#B2B6CA;
+    --ink-3:#7E8398;
+    --line:#282C3C;
+    --line-2:#383D52;
+    --indigo:#8B99EC;
+    --indigo-soft:#1B2044;
+    --indigo-deep:#AEB9F7;
+    --bronze:#D9A94E;
+    --bronze-soft:#2A2213;
+    --alert:#E58080;
+    --alert-soft:#2E1717;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101118;
+  --surface:#171923;
+  --surface-2:#1E2130;
+  --ink:#E8E9F1;
+  --ink-2:#B2B6CA;
+  --ink-3:#7E8398;
+  --line:#282C3C;
+  --line-2:#383D52;
+  --indigo:#8B99EC;
+  --indigo-soft:#1B2044;
+  --indigo-deep:#AEB9F7;
+  --bronze:#D9A94E;
+  --bronze-soft:#2A2213;
+  --alert:#E58080;
+  --alert-soft:#2E1717;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Sarabun","IBM Plex Sans Thai",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.78;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 26px 90px}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--indigo)}
+
+/* masthead */
+.mast{padding:62px 0 38px;border-bottom:3px double var(--line-2)}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--indigo);font-weight:500
+}
+.mast h1{font-size:clamp(32px,6vw,52px);font-weight:700;letter-spacing:-.02em;margin:16px 0 0;line-height:1.1}
+.mast h1 .sep{color:var(--line-2);font-weight:400}
+.mast .sub{font-size:18.5px;color:var(--ink-2);margin-top:18px;max-width:64ch;line-height:1.7}
+
+.pledge{
+  margin-top:26px;background:var(--surface);border:1px solid var(--line);
+  border-left:3px solid var(--bronze);border-radius:0 5px 5px 0;padding:18px 22px;
+  display:flex;flex-direction:column;gap:9px
+}
+.pledge-h{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--bronze);font-weight:600
+}
+.pledge p{font-size:15px;color:var(--ink-2);line-height:1.7}
+
+/* sections */
+section{padding:52px 0 6px;border-top:1px solid var(--line);margin-top:10px}
+section:first-of-type{border-top:none}
+.sec-n{
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--indigo);
+  font-weight:500;letter-spacing:.1em;margin-bottom:7px
+}
+section > h2{font-size:clamp(22px,3.3vw,29px);font-weight:600;letter-spacing:-.01em;line-height:1.32}
+.sec-lede{font-size:17px;color:var(--ink-2);margin-top:14px;max-width:66ch;line-height:1.72}
+.body{display:flex;flex-direction:column;gap:22px;margin-top:26px}
+h3{font-size:18px;font-weight:600;margin-top:8px}
+h4{font-size:15.5px;font-weight:600;color:var(--ink-2)}
+
+/* source chip — the signature device */
+.src{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.02em;
+  background:var(--indigo-soft);color:var(--indigo-deep);
+  padding:3px 9px;border-radius:3px;font-weight:500;white-space:nowrap
+}
+.src::before{content:"◆";font-size:8px;opacity:.7}
+.src.derived{background:var(--bronze-soft);color:var(--bronze)}
+.src.derived::before{content:"ƒ"}
+.src.none{background:var(--alert-soft);color:var(--alert)}
+.src.none::before{content:"✕"}
+
+.datablock{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden
+}
+.datablock-head{
+  padding:13px 18px;background:var(--surface-2);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between
+}
+.datablock-title{font-family:"IBM Plex Sans Thai",sans-serif;font-weight:600;font-size:15px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:540px}
+th,td{padding:10px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{
+  font-family:"IBM Plex Sans Thai",sans-serif;font-weight:600;font-size:12.5px;
+  letter-spacing:.03em;color:var(--ink-3);white-space:nowrap;background:var(--surface)
+}
+tbody tr:last-child td{border-bottom:none}
+.n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hi{background:var(--indigo-soft);font-weight:600}
+.datablock-foot{
+  padding:11px 18px;border-top:1px solid var(--line);background:var(--surface-2);
+  font-size:12.5px;color:var(--ink-3);line-height:1.65
+}
+
+/* callouts */
+.box{
+  border:1px solid var(--line);border-left:3px solid var(--indigo);background:var(--surface);
+  border-radius:0 5px 5px 0;padding:18px 22px;display:flex;flex-direction:column;gap:10px
+}
+.box.bronze{border-left-color:var(--bronze)}
+.box.alert{border-left-color:var(--alert)}
+.box-tag{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--indigo);font-weight:600
+}
+.box.bronze .box-tag{color:var(--bronze)}
+.box.alert .box-tag{color:var(--alert)}
+
+blockquote{
+  margin:0;padding:15px 20px;background:var(--surface-2);border-radius:4px;
+  font-size:14.5px;color:var(--ink-2);line-height:1.72
+}
+blockquote cite{
+  display:block;margin-top:9px;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  color:var(--ink-3);font-style:normal
+}
+
+ul.clean{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+ul.clean > li{padding-left:21px;position:relative}
+ul.clean > li::before{
+  content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;
+  background:var(--indigo);border-radius:1px
+}
+
+pre{
+  margin:0;background:var(--surface);border:1px solid var(--line);border-radius:5px;
+  padding:15px 18px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;line-height:1.85;color:var(--ink-2)
+}
+pre b{color:var(--indigo);font-weight:600}
+pre i{color:var(--ink-3);font-style:normal}
+code{
+  font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--indigo-soft);
+  color:var(--indigo-deep);padding:1.5px 5px;border-radius:3px
+}
+
+/* band diagram */
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+@media(max-width:640px){.bands{grid-template-columns:1fr}}
+.band{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:16px 16px 14px;text-align:center
+}
+.band-name{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;color:var(--indigo);letter-spacing:.05em}
+.band-viz{margin:14px 0 10px;display:flex;flex-direction:column;align-items:center}
+.band-bar{width:100%;height:9px;background:var(--indigo);border-radius:2px}
+.band-bar.v{background:var(--ink-3)}
+.band-gap{
+  width:100%;display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--bronze);font-weight:600;
+  border-left:1px dashed var(--line-2);border-right:1px dashed var(--line-2)
+}
+.band-cap{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+
+/* unsourced list */
+.gap-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:5px;
+  padding:15px 18px;display:flex;flex-direction:column;gap:7px
+}
+.gap-claim{font-weight:600;font-size:15.5px;font-family:"IBM Plex Sans Thai",sans-serif}
+.gap-where{font-size:14px;color:var(--ink-3)}
+.gap-where b{color:var(--ink-2);font-weight:500}
+
+footer{
+  margin-top:56px;padding-top:26px;border-top:1px solid var(--line);
+  font-size:13.5px;color:var(--ink-3);line-height:1.8
+}
+footer ol{margin:14px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+footer li::marker{font-family:"IBM Plex Mono",monospace;color:var(--indigo)}
+
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">เอกสารประกอบวิทยานิพนธ์ · สมบัติวัสดุสารกึ่งตัวนำกำลัง</p>
+  <h1>Si <span class="sep">·</span> SiC <span class="sep">·</span> GaN</h1>
+  <p class="sub">
+    เปรียบเทียบสมบัติวัสดุและข้อจำกัดของสารกึ่งตัวนำกำลังสามชนิด
+    โดยอ้างอิงเฉพาะตัวเลขที่ปรากฏในเอกสารวิจัยที่มีอยู่จริงในโฟลเดอร์ <span class="n">Thesis</span>
+  </p>
+
+  <div class="pledge">
+    <span class="pledge-h">กติกาของเอกสารนี้</span>
+    <p>
+      ทุกตัวเลขในเอกสารนี้มีชิปกำกับที่มาสามแบบ —
+      <span class="src">Li 2023 · Table 1</span> คือค่าที่คัดลอกจากเอกสารต้นฉบับโดยตรง ·
+      <span class="src derived">คำนวณ</span> คือค่าที่ผมคำนวณต่อจากตัวเลขที่อ้างอิงได้ พร้อมแสดงวิธีคำนวณไว้ ·
+      <span class="src none">ไม่มีแหล่ง</span> คือข้อความที่ผมยังหาแหล่งอ้างอิงในกองเอกสารนี้ไม่ได้ และรวมไว้ในหัวข้อ 07 แยกต่างหาก
+    </p>
+    <p>
+      <strong>ไม่มีตัวเลขใดในเอกสารนี้ที่มาจากความจำหรือการประมาณโดยไม่ระบุ</strong>
+      หากหัวข้อใดไม่มีข้อมูลในกองเอกสาร เอกสารนี้จะระบุว่าไม่มี แทนการเติมตัวเลขเข้าไปเอง
+    </p>
+  </div>
+</header>
+
+<style>
+/* timeline — used only in the history section */
+.tl{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.tl-item{
+  display:grid;grid-template-columns:76px 1fr;gap:20px;
+  padding:0 0 22px;position:relative
+}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:83px;top:12px;bottom:-10px;width:1px;background:var(--line-2)
+}
+.tl-item:last-child::before{display:none}
+.tl-yr{
+  font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;
+  color:var(--indigo);text-align:right;padding-top:2px;position:relative
+}
+.tl-yr::after{
+  content:"";position:absolute;right:-11px;top:11px;width:7px;height:7px;
+  border-radius:50%;background:var(--indigo);border:2px solid var(--surface);
+  box-shadow:0 0 0 1px var(--indigo)
+}
+.tl-txt{padding-left:6px}
+.tl-txt b{display:block;font-family:"IBM Plex Sans Thai",sans-serif;font-size:16px;font-weight:600;margin-bottom:3px}
+.tl-txt span{font-size:15px;color:var(--ink-3);line-height:1.65}
+.era{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.era{grid-template-columns:1fr}}
+.era-col{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;
+  display:flex;flex-direction:column;gap:9px
+}
+.era-name{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px;letter-spacing:.04em}
+.era-age{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3)}
+.era-txt{font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+</style>
+
+<!-- ═══ 01 ═══ -->
+<section>
+  <p class="sec-n">01</p>
+  <h2>ความเป็นมาของทั้งสามวัสดุ</h2>
+  <p class="sec-lede">
+    สามวัสดุนี้ไม่ได้เกิดพร้อมกัน และไม่ได้อยู่ในช่วงวุฒิภาวะเดียวกัน
+    การเข้าใจว่าแต่ละตัวอยู่ตรงไหนของเส้นเวลา ช่วยอธิบายว่าทำไมข้อจำกัดของแต่ละตัวจึงเป็นคนละแบบ
+  </p>
+
+  <div class="body">
+
+    <div class="era">
+      <div class="era-col" style="border-top:3px solid var(--ink-3)">
+        <div class="era-name">Si</div>
+        <div class="era-age">พัฒนามาแล้วราว 70 ปี</div>
+        <p class="era-txt">โตเต็มที่แล้ว · <strong>ชนขีดจำกัดทางฟิสิกส์</strong> · ไม่มีที่ให้ไปต่อ</p>
+      </div>
+      <div class="era-col" style="border-top:3px solid var(--indigo)">
+        <div class="era-name">SiC</div>
+        <div class="era-age">วางตลาดมาแล้วราว 25 ปี</div>
+        <p class="era-txt">โตแล้วแต่ยังพัฒนาต่อ · ติดที่<strong>คุณภาพผลึกและรอยต่อออกไซด์</strong></p>
+      </div>
+      <div class="era-col" style="border-top:3px solid var(--bronze)">
+        <div class="era-name">GaN</div>
+        <div class="era-age">อยู่ในตลาดจริงราว 15 ปี</div>
+        <p class="era-txt">ใหม่ที่สุด · ติดที่<strong>ซับสเตรตและโครงสร้างแนวนอน</strong></p>
+      </div>
+    </div>
+
+    <h3>เส้นเวลา</h3>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-yr">1950s</div>
+        <div class="tl-txt">
+          <b>ไทริสเตอร์ตัวแรก — จุดเริ่มของอิเล็กทรอนิกส์กำลัง</b>
+          <span>พิกัดระดับ 1000 V / 100 A · เป็นอุปกรณ์กำลังตัวแรกที่ใช้งานได้จริง <span class="src">Rafin 2023</span></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-yr">1956</div>
+        <div class="tl-txt">
+          <b>ไดโอดกำลังซิลิคอน</b>
+          <span><span class="src">Rafin 2023</span></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-yr">1958</div>
+        <div class="tl-txt">
+          <b>ทรานซิสเตอร์กำลังซิลิคอน</b>
+          <span><span class="src">Rafin 2023</span></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-yr">2000</div>
+        <div class="tl-txt">
+          <b>อุปกรณ์กำลังจาก GaN ปรากฏครั้งแรกในงานวิจัย</b>
+          <span>ยังเป็นระดับห้องปฏิบัติการ ยังไม่มีสินค้า <span class="src">Rafin 2023</span></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-yr">2001</div>
+        <div class="tl-txt">
+          <b>SiC Schottky barrier diode วางตลาดเป็นครั้งแรก</b>
+          <span>เป็น<strong>อุปกรณ์ SiC เชิงพาณิชย์ตัวแรกของโลก</strong> · พิกัดเริ่มต้นระดับ 600 V / 1 A <span class="src">Rafin 2023</span></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-yr">2011</div>
+        <div class="tl-txt">
+          <b>SiC power MOSFET ตัวแรกวางตลาด โดย Cree, Inc.</b>
+          <span>ห่างจากไดโอดตัวแรกถึง <strong>10 ปี</strong> — เพราะปัญหารอยต่อ SiC/SiO₂ ที่ไดโอดไม่มี <span class="src">Rafin 2023</span></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-yr">2014</div>
+        <div class="tl-txt">
+          <b>GaN เข้าสู่สินค้าอุปโภคบริโภคจริง</b>
+          <span>แหล่งจ่ายไฟ 250 W ของ iMac ใช้ Transphorm HEMT 3 ตัว เดินที่ 200 kHz แทน 50–80 kHz ของรุ่นซิลิคอน — <strong>ลดขนาดลง 55%</strong> <span class="src">DOE 2015 · อ้าง Transphorm 2014</span></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-yr">2023</div>
+        <div class="tl-txt">
+          <b>ซิลิคอนถูกประกาศว่าถึงขีดจำกัดแล้ว</b>
+          <span><em>“traditional Si-based power semiconductor devices have <strong>reached their physical limits</strong>”</em> <span class="src">Li 2023 · p.2121</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="box-tag">สิ่งที่เส้นเวลาบอก</span>
+      <p>
+        <strong>ช่องว่าง 10 ปีระหว่างไดโอด SiC (2001) กับมอสเฟต SiC (2011) ไม่ใช่เรื่องบังเอิญ</strong> —
+        ไดโอด Schottky ไม่ต้องใช้ฉนวนเกต จึงไม่เจอปัญหารอยต่อ SiC/SiO₂
+        ส่วนมอสเฟตต้องใช้ ทำให้ต้องรอจนแก้ปัญหาช่องนำกระแสได้ก่อน
+      </p>
+      <p>
+        และ <strong>GaN ที่เริ่มวิจัยปี 2000 กว่าจะเข้าสินค้าจริงก็ปี 2014</strong> —
+        ช้ากว่า SiC เพราะต้องแก้ปัญหาซับสเตรตและโครงสร้างแนวนอนก่อน
+      </p>
+    </div>
+
+    <h3>วุฒิภาวะของแต่ละวัสดุในปัจจุบัน</h3>
+    <div class="datablock">
+      <div class="datablock-head">
+        <span class="datablock-title">สถานะและข้อจำกัดที่เหลืออยู่</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th class="n">วัสดุ</th><th>สถานะ</th><th>ข้อจำกัดที่เหลือเป็นเรื่องอะไร</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="n"><strong>Si</strong></td>
+              <td>โตเต็มที่ · ราคาถูกที่สุด · ครองตลาดปริมาณ</td>
+              <td><strong>ข้อจำกัดทางฟิสิกส์</strong> — แก้ไม่ได้แล้วด้วยเทคโนโลยีการผลิต</td>
+            </tr>
+            <tr>
+              <td class="n"><strong>SiC</strong></td>
+              <td>เชิงพาณิชย์เต็มตัว · ครองงานแรงดันสูงและกำลังสูง</td>
+              <td><strong>เทคโนโลยีการผลิต</strong> — คุณภาพผลึก ราคาซับสเตรต และรอยต่อกับออกไซด์</td>
+            </tr>
+            <tr>
+              <td class="n"><strong>GaN</strong></td>
+              <td>เชิงพาณิชย์ในตลาดกำลังต่ำ · ยังขยายตัว</td>
+              <td><strong>เทคโนโลยีการผลิต</strong> — ไม่มีซับสเตรต GaN ราคาถูก จึงต้องเป็นโครงสร้างแนวนอน</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="datablock-foot">
+        สรุปจากข้อความในเอกสารที่อ้างอิงไว้ในหัวข้อนี้และหัวข้อ 09 · ข้อสังเกตสำคัญคือ
+        <strong>ข้อจำกัดของ Si เป็นเรื่องฟิสิกส์ ส่วนของ SiC และ GaN เป็นเรื่องกระบวนการผลิต ซึ่งยังพัฒนาต่อได้</strong>
+      </div>
+    </div>
+
+    <div class="box alert">
+      <span class="box-tag">ข้อจำกัดของหัวข้อนี้</span>
+      <p>
+        ข้อมูลประวัติในหัวข้อนี้มาจากเอกสารสองฉบับที่<strong>ไม่ได้อยู่ในโฟลเดอร์ Thesis เดิม</strong>
+        คือ Rafin et al. (2023) ซึ่งเป็นบทความ open access ใน <em>Micromachines</em> และรายงานประเมินเทคโนโลยีของกระทรวงพลังงานสหรัฐฯ
+      </p>
+      <p>
+        <strong>รายงาน DOE ฉบับที่ใช้มีตราประทับว่า “DRAFT — PRE-DECISIONAL”</strong>
+        จึงควรตรวจกับฉบับสมบูรณ์ของ Quadrennial Technology Review ก่อนอ้างอิงในวิทยานิพนธ์
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 ═══ -->
+<section>
+  <p class="sec-n">02</p>
+  <h2>ตารางสมบัติวัสดุ</h2>
+  <p class="sec-lede">
+    ตารางนี้คัดลอกทั้งตารางจาก Li et al. (2023) ซึ่งเป็นบทความ open access ที่มีไฟล์อยู่ในโฟลเดอร์
+    ค่าทั้งหมดในตารางนี้ Li อ้างอิงมาจากเอกสารสองฉบับที่ระบุไว้ท้ายตาราง
+  </p>
+
+  <div class="body">
+    <div class="datablock">
+      <div class="datablock-head">
+        <span class="datablock-title">TABLE 1 — Comparison of three materials' properties</span>
+        <span class="src">Li 2023 · p.2122 · Table 1</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Properties</th><th class="n">Si</th><th class="n">SiC</th><th class="n">GaN</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bandgap E<sub>g</sub> [eV]</td><td class="n">1.1</td><td class="n">3.3</td><td class="n">3.5</td></tr>
+            <tr class="hi"><td>Breakdown electric field E<sub>break</sub> [MV/cm]</td><td class="n">0.3</td><td class="n">2.2</td><td class="n">3.3</td></tr>
+            <tr><td>Thermal conductivity κ [W/(cm·K)]</td><td class="n">1.5</td><td class="n">4.9</td><td class="n">1.3</td></tr>
+            <tr><td>Electron saturation velocity V<sub>sat</sub> [10<sup>7</sup> cm/s]</td><td class="n">1</td><td class="n">2</td><td class="n">2.2</td></tr>
+            <tr><td>Electron mobility μ<sub>n</sub> [cm²/(V·s)]</td><td class="n">1500</td><td class="n">650</td><td class="n">990–2200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="datablock-foot">
+        Li et al. อ้างค่าในตารางนี้จาก [2] Oswald, Anthony, McNeill, Stark, <em>IEEE Trans. Power Electron.</em> 29(5):2393–2407 (2014)
+        และ [3] Millán, Godignon, Perpiñà, Pérez-Tomás, Rebollo, <em>IEEE Trans. Power Electron.</em> 29(5):2155–2163 (2014)
+        — หากต้องการอ้างอิงระดับปฐมภูมิในวิทยานิพนธ์ ควรตามไปอ่านสองฉบับนี้
+      </div>
+    </div>
+
+    <h3>ข้อความประกอบที่ Li ระบุไว้ในเนื้อหา</h3>
+    <blockquote>
+      “Compared with Si devices, SiC and GaN devices have <strong>almost three times larger bandgaps</strong>, and the breakdown electric fields are <strong>nearly one order higher</strong> than that of Si. The higher breakdown electric field enables WBG power devices to have <strong>thinner and more highly doped voltage-blocking layers</strong>, which leads to lower on-state voltage drop and lower switching loss for unipolar devices.”
+      <cite>Li et al. (2023), p.2121, §1 Introduction</cite>
+    </blockquote>
+    <blockquote>
+      “In particular, <strong>SiC has a three times higher thermal conductivity than Si</strong>.”
+      <cite>Li et al. (2023), p.2121, §1 Introduction</cite>
+    </blockquote>
+    <blockquote>
+      “These advantages allow power devices to <strong>increase the switching frequency by a factor of 10–20</strong> without affecting system efficiency.”
+      <cite>Li et al. (2023), p.2121, §1 Introduction · อ้างต่อจาก [3, 4–7]</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ═══ 03 ═══ -->
+<section>
+  <p class="sec-n">03</p>
+  <h2>แต่ละพารามิเตอร์บอกอะไร</h2>
+  <p class="sec-lede">
+    คำอธิบายในหัวข้อนี้อธิบายความหมายของแต่ละพารามิเตอร์และผลที่ตามมา
+    โดยผูกกลับไปที่ค่าในตารางที่ 1 และข้อความที่ Li ระบุไว้ ไม่มีการเพิ่มตัวเลขใหม่
+  </p>
+
+  <div class="body">
+
+    <h3>Bandgap · E<sub>g</sub></h3>
+    <p>
+      ช่องว่างพลังงานระหว่างแถบวาเลนซ์กับแถบนำ — พลังงานที่อิเล็กตรอนต้องได้รับจึงจะหลุดจากพันธะไปนำไฟฟ้าได้
+    </p>
+
+    <div class="bands">
+      <div class="band">
+        <div class="band-name">Si</div>
+        <div class="band-viz">
+          <div class="band-bar"></div>
+          <div class="band-gap" style="height:26px">1.1 eV</div>
+          <div class="band-bar v"></div>
+        </div>
+        <p class="band-cap">แคบที่สุด</p>
+      </div>
+      <div class="band">
+        <div class="band-name">SiC</div>
+        <div class="band-viz">
+          <div class="band-bar"></div>
+          <div class="band-gap" style="height:66px">3.3 eV</div>
+          <div class="band-bar v"></div>
+        </div>
+        <p class="band-cap">กว้างกว่า Si ราว 3 เท่า</p>
+      </div>
+      <div class="band">
+        <div class="band-name">GaN</div>
+        <div class="band-viz">
+          <div class="band-bar"></div>
+          <div class="band-gap" style="height:70px">3.5 eV</div>
+          <div class="band-bar v"></div>
+        </div>
+        <p class="band-cap">กว้างที่สุด</p>
+      </div>
+    </div>
+    <p style="font-size:14.5px;color:var(--ink-3)">
+      ความสูงของช่องว่างในภาพวาดตามสัดส่วนของค่าในตารางที่ 1 · คำว่า <strong>“wide-bandgap”</strong> ในชื่อ WBG มาจากพารามิเตอร์ตัวนี้โดยตรง
+    </p>
+
+    <h3>Breakdown electric field · E<sub>break</sub></h3>
+    <p>
+      สนามไฟฟ้าสูงสุดที่วัสดุรับได้ก่อนเกิดการพังทลาย <strong>เป็นพารามิเตอร์ที่ให้ประโยชน์มากที่สุดในงานอิเล็กทรอนิกส์กำลัง</strong>
+      ตามที่ Li อธิบายไว้ว่าสนามพังทลายที่สูงกว่า ทำให้ทำชั้นบล็อกแรงดันได้บางลงและโดปเข้มขึ้น จึงได้แรงดันตกขณะนำต่ำและการสูญเสียขณะสวิตช์ต่ำ
+    </p>
+    <div class="box">
+      <span class="box-tag">อัตราส่วนจากตารางที่ 1</span>
+      <pre><b>SiC / Si</b>  =  2.2 / 0.3  =  <b>7.3 เท่า</b>
+<b>GaN / Si</b>  =  3.3 / 0.3  =  <b>11 เท่า</b></pre>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src derived">คำนวณ</span> จากค่าในตารางที่ 1 · สอดคล้องกับข้อความของ Li ที่ว่า “nearly one order higher than that of Si”
+      </p>
+    </div>
+
+    <h3>Thermal conductivity · κ</h3>
+    <p>
+      ความสามารถในการนำความร้อนออกจากบริเวณที่เกิดการสูญเสีย
+      <strong>เป็นพารามิเตอร์เดียวในตารางที่ GaN แพ้ Si</strong> — SiC = 4.9, Si = 1.5 แต่ GaN = 1.3 W/(cm·K)
+    </p>
+    <div class="box bronze">
+      <span class="box-tag">ข้อสังเกตสำคัญ</span>
+      <p>
+        ตารางที่ 1 แสดงว่า <strong>GaN นำความร้อนได้แย่กว่า Si</strong> ในระดับวัสดุ
+        ขณะที่ SiC ดีกว่า Si ราว 3 เท่า ซึ่งตรงกับข้อความของ Li ที่ระบุว่า SiC ทนอุณหภูมิสูงได้
+        <em>“primarily due to their three times higher thermal conductivity compared to silicon devices”</em>
+      </p>
+      <p>
+        Li ยังระบุด้วยว่าช่วงอุณหภูมิใช้งานของอุปกรณ์ SiC ตามที่ระบุใน datasheet
+        <strong>ถูกจำกัดไว้ที่ประมาณ 25–175 °C</strong> ทั้งที่มีรายงานการทดสอบตัวแปลงบักที่ใช้ SiC JFET และ SiC SBD
+        ในช่วงอุณหภูมิแวดล้อม <strong>25–450 °C</strong> — และเขียนว่า
+        <em>“If the current packaging limitations can be resolved, it is possible to further enhance the maximum allowed temperature”</em>
+      </p>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src">Li 2023 · p.2123 · §2.1</span> — กล่าวคือ <strong>ข้อจำกัดด้านอุณหภูมิของ SiC ในปัจจุบันมาจากแพ็กเกจ ไม่ใช่จากตัววัสดุ</strong>
+      </p>
+    </div>
+
+    <h3>Electron saturation velocity · V<sub>sat</sub></h3>
+    <p>
+      ความเร็วสูงสุดที่อิเล็กตรอนไปได้เมื่อสนามไฟฟ้าสูงมาก — เป็นเพดานที่ความสัมพันธ์เชิงเส้น <code>v = μE</code> ใช้ไม่ได้แล้ว
+      จากตารางที่ 1: Si = 1, SiC = 2, GaN = 2.2 (หน่วย 10<sup>7</sup> cm/s) กล่าวคือ <strong>WBG กวาดประจุออกได้เร็วกว่าราวสองเท่า</strong>
+    </p>
+
+    <h3>Electron mobility · μ<sub>n</sub></h3>
+    <p>
+      ความเร็วของอิเล็กตรอนต่อหนึ่งหน่วยสนามไฟฟ้า หน่วย cm²/(V·s)
+    </p>
+    <div class="box">
+      <span class="box-tag">จุดที่ต้องอ่านให้ละเอียด</span>
+      <p>
+        จากตารางที่ 1 <strong>Si มีค่า mobility สูงกว่า SiC</strong> (1500 เทียบ 650)
+        ซึ่งดูขัดกับความคาดหมาย แต่ไม่ได้ทำให้ Si ชนะ เพราะ mobility ไม่ใช่ตัวกำหนดหลัก — สนามพังทลายต่างหาก
+      </p>
+      <p>
+        ส่วน GaN มีค่าเป็นช่วง <strong>990–2200</strong> ซึ่งสูงที่สุด และ Li เขียนไว้ว่า
+        <em>“GaN HFET has higher electron mobility than Si, which can further reduce on-resistor and increase switching speed. These characteristics can <strong>push the switching frequency of the power converter to the MHz level</strong>”</em>
+      </p>
+      <p style="font-size:14px;color:var(--ink-3)"><span class="src">Li 2023 · p.2123 · §2.2</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 ═══ -->
+<section>
+  <p class="sec-n">04</p>
+  <h2>ค่าที่คำนวณต่อได้จากตารางที่ 1</h2>
+  <p class="sec-lede">
+    หัวข้อนี้ไม่มีตัวเลขใหม่จากภายนอก ทุกค่าคำนวณจากค่าในตารางที่ 1 เท่านั้น และแสดงวิธีคำนวณไว้ให้ตรวจสอบซ้ำได้
+  </p>
+
+  <div class="body">
+    <div class="box bronze">
+      <span class="box-tag">ความหนาของชั้นบล็อกแรงดัน</span>
+      <p>
+        จากความสัมพันธ์พื้นฐานของสนามรูปสามเหลี่ยมในชั้น drift <code>V<sub>BR</sub> ≈ E<sub>break</sub> · W / 2</code>
+        เมื่อกำหนดให้แรงดันพังทลายเท่ากันที่ 650 V จะได้ความหนาที่ต้องใช้ดังนี้
+      </p>
+      <pre><i>W = 2 · V_BR / E_break</i>
+
+<b>Si </b>  W = 2 × 650 / (0.3 × 10⁶ V/cm) = 4.33 × 10⁻³ cm ≈ <b>43 μm</b>
+<b>SiC</b>  W = 2 × 650 / (2.2 × 10⁶ V/cm) = 5.91 × 10⁻⁴ cm ≈ <b>5.9 μm</b>
+<b>GaN</b>  W = 2 × 650 / (3.3 × 10⁶ V/cm) = 3.94 × 10⁻⁴ cm ≈ <b>3.9 μm</b></pre>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src derived">คำนวณ</span> จาก E<sub>break</sub> ในตารางที่ 1 ·
+        ผลคือ <strong>WBG ใช้ชั้นบล็อกแรงดันบางกว่า Si ราว 7–11 เท่า</strong> ซึ่งเป็นภาพเชิงตัวเลขของข้อความที่ Li เขียนว่า
+        “thinner and more highly doped voltage-blocking layers”
+      </p>
+    </div>
+
+    <div class="box bronze">
+      <span class="box-tag">แปลงหน่วยการนำความร้อน</span>
+      <pre><i>1 W/(cm·K) = 100 W/(m·K)</i>
+
+<b>Si </b>  1.5 W/(cm·K) = <b>150 W/(m·K)</b>
+<b>SiC</b>  4.9 W/(cm·K) = <b>490 W/(m·K)</b>
+<b>GaN</b>  1.3 W/(cm·K) = <b>130 W/(m·K)</b></pre>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src derived">คำนวณ</span> · แปลงหน่วยเพื่อเทียบกับค่าที่มักอ้างในเอกสารอื่นซึ่งใช้หน่วย W/(m·K)
+      </p>
+    </div>
+
+    <div class="box alert">
+      <span class="box-tag">ข้อควรระวังในการตีความ</span>
+      <p>
+        การคำนวณความหนาข้างต้นใช้สมมติฐานสนามรูปสามเหลี่ยมและอุปกรณ์แบบ non-punch-through
+        <strong>อุปกรณ์จริงใช้โครงสร้างที่ต่างจากนี้</strong> เช่น field-stop, superjunction หรือโครงสร้างแนวนอนของ GaN
+        ตัวเลขนี้จึงใช้เพื่อ<strong>เปรียบเทียบอัตราส่วนระหว่างวัสดุ</strong>เท่านั้น ไม่ใช่สเปกของอุปกรณ์จริง
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 ═══ -->
+<section>
+  <p class="sec-n">05</p>
+  <h2>ค่าปรสิตของอุปกรณ์จริง</h2>
+  <p class="sec-lede">
+    ตารางนี้สำคัญกว่าตารางสมบัติวัสดุสำหรับงาน EMI เพราะเป็นค่าที่วัดได้จากอุปกรณ์ที่มีขายจริง
+    และเป็นค่าที่เข้าไปอยู่ในแบบจำลองวงจรโดยตรง
+  </p>
+
+  <div class="body">
+    <div class="datablock">
+      <div class="datablock-head">
+        <span class="datablock-title">TABLE 2 — Parasitic capacitance in Si, SiC, and GaN devices</span>
+        <span class="src">Li 2023 · p.2123 · Table 2</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Transistor</th><th class="n">Rating</th>
+              <th class="n">C<sub>iss</sub> (pF)</th><th class="n">C<sub>oss</sub> (pF)</th><th class="n">C<sub>rss</sub> (pF)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Si IGBT (IGW75N60T)</td><td class="n">600 V · 85 A</td><td class="n">4620</td><td class="n">288</td><td class="n">137</td></tr>
+            <tr><td>Si MOSFET (IXFH16N120P)</td><td class="n">1200 V · 16 A</td><td class="n">6900</td><td class="n">390</td><td class="n">48</td></tr>
+            <tr><td>SiC MOSFET (C3M0065090J)</td><td class="n">900 V · 22 A</td><td class="n">660</td><td class="n">60</td><td class="n">4</td></tr>
+            <tr><td>GaN HEMT (GS66508P)</td><td class="n">650 V · 30 A</td><td class="n">260</td><td class="n">65</td><td class="n">2</td></tr>
+            <tr class="hi"><td>Si MOSFET (IPW65R037C6)</td><td class="n">650 V · 50 A</td><td class="n">7240</td><td class="n">380</td><td class="n">270</td></tr>
+            <tr class="hi"><td>SiC MOSFET (SCT2120AF)</td><td class="n">650 V · 20 A</td><td class="n">1200</td><td class="n">90</td><td class="n">13</td></tr>
+            <tr class="hi"><td>GaN HEMT (GS66516T)</td><td class="n">650 V · 47 A</td><td class="n">525</td><td class="n">134</td><td class="n">4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="datablock-foot">
+        แถวที่เน้นสีคือสามตัวที่มีพิกัดแรงดันเท่ากันที่ 650 V จึงเปรียบเทียบกันได้ตรงที่สุด ·
+        Li อ้างค่าจาก [17]–[21] ซึ่งเป็น datasheet และเอกสารวิจัยที่ระบุไว้ในบทความ
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="box-tag">สิ่งที่ตารางนี้บอกสำหรับงาน EMI</span>
+      <p>
+        เทียบเฉพาะสามตัวที่ 650 V จะเห็นว่า <strong>C<sub>rss</sub> (reverse transfer capacitance) ต่างกันมากที่สุด</strong>
+      </p>
+      <pre><b>Si  IPW65R037C6</b>   C_rss = 270 pF
+<b>SiC SCT2120AF   </b>   C_rss =  13 pF   <i>← ต่ำกว่า Si ราว 21 เท่า</i>
+<b>GaN GS66516T    </b>   C_rss =   4 pF   <i>← ต่ำกว่า Si ราว 68 เท่า</i></pre>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src derived">คำนวณ</span> อัตราส่วนจากค่าในตารางที่ 2 ·
+        Li เขียนไว้ว่า <em>“Smaller junction capacitance helps the WBG devices to operate at a higher speed, which also reduces switching power loss and helps the WBG device to operate at a higher frequency than the Si counterparts”</em>
+        <span class="src">Li 2023 · p.2123</span>
+      </p>
+    </div>
+
+    <div class="box bronze">
+      <span class="box-tag">เชื่อมกับวิทยานิพนธ์</span>
+      <p>
+        <strong>C<sub>oss</sub> ในตารางนี้คือตัวเดียวกับที่เรโซแนนซ์กับอินดักแตนซ์รั่วของหม้อแปลง</strong>
+        และเป็นต้นเหตุของการแกว่งความถี่สูงที่ทำให้กลไกการหักล้างเสียหาย
+        ค่าจากตารางที่ 2 จึงใช้เป็นค่าตั้งต้นของแบบจำลองในงานวิจัยนี้ได้โดยตรง
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 ═══ -->
+<section>
+  <p class="sec-n">06</p>
+  <h2>อุปกรณ์ที่ใช้จริงในงานวิจัย CM EMI</h2>
+  <p class="sec-lede">
+    ตารางนี้รวบรวมจากเอกสารวิจัยแต่ละฉบับในโฟลเดอร์โดยตรง แสดงว่าแต่ละงานใช้อุปกรณ์อะไรและที่เงื่อนไขใด
+  </p>
+
+  <div class="body">
+    <div class="datablock">
+      <div class="datablock-head">
+        <span class="datablock-title">อุปกรณ์และเงื่อนไขในเอกสารที่ตรวจสอบแล้ว</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>เอกสาร</th><th class="n">วัสดุ</th><th>อุปกรณ์ที่ระบุ</th><th class="n">f<sub>sw</sub></th><th class="n">กำลัง</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Kong &amp; Lee (2010)</td><td class="n">Si</td><td>ไม่ระบุรุ่น</td><td class="n">≈130 kHz</td><td class="n">30 W</td></tr>
+            <tr><td>Chan et al. (2014)</td><td class="n">Si</td><td>MOSFET, ไม่ระบุรุ่น</td><td class="n">100 kHz</td><td class="n">—</td></tr>
+            <tr><td>Bai et al. (2017)</td><td class="n">Si</td><td>Quasi-resonant flyback</td><td class="n">70 kHz</td><td class="n">5 V/2.1 A</td></tr>
+            <tr><td>Bai et al. (2017) — LLC</td><td class="n">Si</td><td>ไม่ระบุรุ่น</td><td class="n">180 kHz</td><td class="n">20 V/3 A</td></tr>
+            <tr><td>Fu &amp; Chen (2019)</td><td class="n">Si</td><td>MOSFET + synchronous rectification</td><td class="n">85 kHz</td><td class="n">18 W</td></tr>
+            <tr><td>Wang et al. (2021)</td><td class="n">Si</td><td>MOSFET integrated in IC</td><td class="n">59.8–67.4 kHz</td><td class="n">—</td></tr>
+            <tr class="hi"><td><strong>Huang et al. (2016)</strong></td><td class="n">GaN</td><td><strong>Transphorm 600 V GaN HEMT</strong> (main + clamp)<br><strong>EPC 150 V eGaN</strong> (synchronous rectifier)</td><td class="n">≈1 MHz</td><td class="n">65 W</td></tr>
+            <tr class="hi"><td><strong>Yao et al. (2021)</strong></td><td class="n">GaN</td><td><strong>Navitas NV6117 และ NV6115</strong> (GaN IC รวม gate driver)</td><td class="n">450 kHz</td><td class="n">60 W</td></tr>
+            <tr class="hi"><td><strong>Cao et al. (2021)</strong></td><td class="n">GaN</td><td><strong>Infineon IGT60R070D1</strong></td><td class="n">500 kHz</td><td class="n">1.5 kW</td></tr>
+            <tr class="hi"><td><strong>Liu et al. (2025)</strong></td><td class="n">SiC</td><td><strong>CAS300M17BM2</strong> · 1.7 kV / 325 A</td><td class="n">30 kHz</td><td class="n">50 kW</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="datablock-foot">
+        รวบรวมจากเนื้อหาของแต่ละบทความโดยตรง · แถวที่เน้นสีคืองานที่ใช้อุปกรณ์ WBG จริง
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="box-tag">อัตราการเปลี่ยนแรงดันที่วัดได้จริง</span>
+      <p>
+        จากการค้นทั้งกองเอกสาร <strong>มีเพียงค่าเดียวที่ระบุ dv/dt เป็นตัวเลขไว้ชัดเจน</strong>
+      </p>
+      <blockquote>
+        “The switching frequency is 450 kHz, and the <strong>switching slew rate in this ACF is 20 V/ns</strong>.”
+        <cite>Yao et al. (2021), IEEE TPEL 36(5), p.5440, §II</cite>
+      </blockquote>
+      <p style="font-size:14px;color:var(--ink-3)">
+        ไม่มีเอกสารใดในกองนี้ระบุค่า dv/dt ของอุปกรณ์ Si หรือ SiC เป็นตัวเลข ·
+        ดังนั้น <strong>ค่า 20 V/ns ของ Yao เป็นค่าอ้างอิงเดียวที่ใช้ได้</strong> และงานวิจัยนี้จะใช้เป็นจุดอ้างอิงของเงื่อนไข GaN
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 ═══ -->
+<section>
+  <p class="sec-n">07</p>
+  <h2>ช่วงการใช้งานจริงของแต่ละวัสดุ</h2>
+  <p class="sec-lede">
+    หัวข้อนี้รวบรวมพิกัดแรงดัน กระแส กำลัง ความถี่ และอุณหภูมิ ที่ปรากฏจริงในเอกสารที่ตรวจสอบแล้ว
+    ไม่ใช่ช่วงที่ผู้ผลิตโฆษณาหรือค่าที่ประมาณเอาเอง
+  </p>
+
+  <div class="body">
+
+    <h3>7.1 แรงดันและกระแส — จากพิกัดอุปกรณ์จริง</h3>
+    <div class="datablock">
+      <div class="datablock-head">
+        <span class="datablock-title">พิกัดของอุปกรณ์ที่ปรากฏในตารางที่ 2</span>
+        <span class="src">Li 2023 · Table 2</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th class="n">วัสดุ</th><th>อุปกรณ์</th><th class="n">แรงดัน</th><th class="n">กระแส</th></tr></thead>
+          <tbody>
+            <tr><td class="n">Si</td><td>IGBT IGW75N60T</td><td class="n">600 V</td><td class="n">85 A</td></tr>
+            <tr><td class="n">Si</td><td>MOSFET IPW65R037C6</td><td class="n">650 V</td><td class="n">50 A</td></tr>
+            <tr><td class="n">Si</td><td>MOSFET IXFH16N120P</td><td class="n">1200 V</td><td class="n">16 A</td></tr>
+            <tr><td class="n">SiC</td><td>MOSFET SCT2120AF</td><td class="n">650 V</td><td class="n">20 A</td></tr>
+            <tr><td class="n">SiC</td><td>MOSFET C3M0065090J</td><td class="n">900 V</td><td class="n">22 A</td></tr>
+            <tr><td class="n">GaN</td><td>HEMT GS66508P</td><td class="n">650 V</td><td class="n">30 A</td></tr>
+            <tr><td class="n">GaN</td><td>HEMT GS66516T</td><td class="n">650 V</td><td class="n">47 A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="datablock-foot">
+        สังเกตว่า <strong>อุปกรณ์ GaN ทั้งสองตัวในตารางอยู่ที่ 650 V เท่านั้น</strong> ขณะที่ Si และ SiC มีตัวที่สูงกว่า
+      </div>
+    </div>
+
+    <blockquote>
+      “At present, <strong>the mainstream voltage level is 650 V</strong>, as shown in Table 2, so they are <strong>mainly used at lower voltage levels and lower power fields</strong>.”
+      <cite>Li et al. (2023), p.2123, §2.2 — กล่าวถึงอุปกรณ์ GaN</cite>
+    </blockquote>
+
+    <div class="box bronze">
+      <span class="box-tag">แรงดันสูงกว่านั้นเป็นของ SiC</span>
+      <p>
+        เอกสารในกองนี้อ้างถึงระบบที่ใช้ SiC ที่แรงดันสูงกว่าช่วงของ GaN อย่างชัดเจน
+      </p>
+      <ul class="clean">
+        <li><strong>10 kV SiC-based medium voltage converter</strong> — Jia et al. อ้างถึงเป็นตัวอย่างระบบ DC-AC ที่มีการวิเคราะห์คาปาซิแตนซ์ปรสิตอย่างละเอียด <span class="src">Jia 2024 · §III</span></li>
+        <li><strong>10 kV SiC MOSFET power module</strong> และ <strong>15 kV SiC</strong> — ปรากฏในรายการอ้างอิงของ Jia et al. <span class="src">Jia 2024 · refs</span></li>
+        <li><strong>100 kW SiC inverter/rectifier</strong> สำหรับงานที่ระดับความสูงมาก <span class="src">Jia 2024 · refs</span></li>
+        <li><strong>SiC MOSFET CAS300M17BM2 · 1.7 kV / 325 A</strong> ในระบบจ่ายไฟเสริมรถไฟ 50 kW <span class="src">Liu 2025 · §5</span></li>
+      </ul>
+    </div>
+
+    <h3>7.2 ความถี่สวิตชิ่ง</h3>
+    <div class="datablock">
+      <div class="datablock-head">
+        <span class="datablock-title">ความถี่ที่ปรากฏจริงในเอกสารที่ตรวจสอบแล้ว</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th class="n">วัสดุ</th><th class="n">f<sub>sw</sub></th><th>บริบท</th><th>แหล่ง</th></tr></thead>
+          <tbody>
+            <tr><td class="n">Si</td><td class="n">20 kHz</td><td>IGBT inverter · ใช้เป็นฐานเปรียบเทียบ EMI</td><td><span class="src">Li 2023 · Fig.7(a)</span></td></tr>
+            <tr><td class="n">Si</td><td class="n">59.8–67.4 kHz</td><td>Flyback adapter (De-Y)</td><td><span class="src">Wang 2021</span></td></tr>
+            <tr><td class="n">Si</td><td class="n">70 kHz</td><td>Quasi-resonant flyback 5 V/2.1 A</td><td><span class="src">Bai 2017</span></td></tr>
+            <tr><td class="n">Si</td><td class="n">85 kHz</td><td>Flyback + synchronous rectification 18 W</td><td><span class="src">Fu &amp; Chen 2019</span></td></tr>
+            <tr><td class="n">Si</td><td class="n">100 kHz</td><td>Flyback + planar transformer</td><td><span class="src">Chan 2014</span></td></tr>
+            <tr><td class="n">Si</td><td class="n">≈130 kHz</td><td>Flyback 30 W</td><td><span class="src">Kong &amp; Lee 2010</span></td></tr>
+            <tr><td class="n">Si</td><td class="n">180 kHz</td><td>LLC 20 V/3 A</td><td><span class="src">Bai 2017</span></td></tr>
+            <tr class="hi"><td class="n">SiC</td><td class="n">20 kHz</td><td>MOSFET inverter · เทียบกับ Si IGBT ที่ความถี่เดียวกัน</td><td><span class="src">Li 2023 · Fig.7(a)</span></td></tr>
+            <tr class="hi"><td class="n">SiC</td><td class="n">30 kHz</td><td>Full-bridge LLC 50 kW ระบบราง</td><td><span class="src">Liu 2025</span></td></tr>
+            <tr class="hi"><td class="n">SiC</td><td class="n">200 kHz</td><td>เดินที่ความถี่สูงขึ้นเพื่อเทียบผล EMI</td><td><span class="src">Li 2023 · Fig.7</span></td></tr>
+            <tr class="hi"><td class="n">GaN</td><td class="n">450 kHz</td><td>Active clamp flyback 60 W · slew rate 20 V/ns</td><td><span class="src">Yao 2021</span></td></tr>
+            <tr class="hi"><td class="n">GaN</td><td class="n">500 kHz</td><td>Full-bridge LLC 1.5 kW · 400 V/48 V</td><td><span class="src">Cao 2021</span></td></tr>
+            <tr class="hi"><td class="n">GaN</td><td class="n">≈1 MHz</td><td>Active clamp flyback 65 W · &gt;40 W/in³</td><td><span class="src">Huang 2016</span></td></tr>
+            <tr class="hi"><td class="n">GaN</td><td class="n">8 MHz</td><td>Resonant DC/DC · 150 W/in³ · ประสิทธิภาพ &gt;96%</td><td><span class="src">Li 2023 · p.2123 อ้าง [32]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="datablock-foot">
+        รวบรวมจากเนื้อหาของแต่ละบทความโดยตรง · แถวที่เน้นสีคืองานที่ใช้อุปกรณ์ WBG
+      </div>
+    </div>
+
+    <blockquote>
+      “These advantages allow power devices to <strong>increase the switching frequency by a factor of 10–20</strong> without affecting system efficiency.”
+      <cite>Li et al. (2023), p.2121</cite>
+    </blockquote>
+    <blockquote>
+      “In Si era, the <strong>low switching frequency (&lt;100 kHz) rarely led to radiated EMI</strong>, and the main focus about EMC research was on conductive EMI.”
+      <cite>Li et al. (2023), p.2125, §2.3</cite>
+    </blockquote>
+
+    <div class="box">
+      <span class="box-tag">ภาพรวมช่วงความถี่จากข้อมูลข้างบน</span>
+      <pre><i>ความถี่สวิตชิ่งที่พบจริงในเอกสารที่ตรวจสอบแล้ว</i>
+
+<b>Si </b>  20 kHz ──────── 180 kHz          <i>ทั้งหมดต่ำกว่า 200 kHz</i>
+<b>SiC</b>  20 kHz ──────── 200 kHz          <i>ช่วงทับกับ Si · เน้นกำลังสูง</i>
+<b>GaN</b>          450 kHz ──────── 8 MHz   <i>เริ่มตรงที่ Si จบพอดี</i></pre>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src derived">สรุปจากตาราง 7.2</span> · <strong>ไม่มีงาน GaN ในกองนี้ที่เดินต่ำกว่า 450 kHz และไม่มีงาน Si ที่เดินสูงกว่า 180 kHz</strong>
+        — ช่วงทั้งสองไม่ทับกันเลย
+      </p>
+    </div>
+
+    <h4 style="font-size:16px;font-weight:600;color:var(--ink-2);margin-top:6px">ตัวอย่างจากสินค้าและระบบจริง</h4>
+    <p style="font-size:15.5px">
+      สองกรณีนี้ไม่ใช่ต้นแบบในห้องปฏิบัติการ แต่เป็นการเปรียบเทียบระบบเดียวกันที่เปลี่ยนวัสดุ
+      จึงแสดงให้เห็นว่าการย้ายวัสดุมาพร้อมกับการย้ายความถี่เสมอ
+    </p>
+
+    <div class="box bronze">
+      <span class="box-tag">GaN แทน Si · แหล่งจ่ายไฟ iMac 250 W</span>
+      <div class="tw" style="border:none;background:transparent">
+        <table style="min-width:0">
+          <tbody>
+            <tr><td style="border:none;padding-left:0">รุ่นซิลิคอน (superjunction MOSFET)</td><td style="border:none" class="n"><strong>50–80 kHz</strong></td></tr>
+            <tr><td style="border:none;padding-left:0">รุ่น GaN — Transphorm HEMT 3 ตัว</td><td style="border:none" class="n"><strong>200 kHz</strong></td></tr>
+            <tr><td style="border:none;padding-left:0"><strong>ผลที่ได้</strong></td><td style="border:none">ลดขนาดลง <strong>55%</strong> · ประสิทธิภาพ 82→85% ที่ 15 W และ 92→94% ที่ 180 W</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src">DOE 2015 · §2.2 อ้าง Transphorm 2014</span> — ความถี่เพิ่มขึ้นราว <strong>3 เท่า</strong> เมื่อเปลี่ยนวัสดุ
+      </p>
+    </div>
+
+    <div class="box bronze">
+      <span class="box-tag">SiC แทน Si · ชุดขับมอเตอร์ปรับความเร็ว (VFD)</span>
+      <div class="tw" style="border:none;background:transparent">
+        <table style="min-width:0">
+          <tbody>
+            <tr><td style="border:none;padding-left:0">รุ่นซิลิคอน</td><td style="border:none">ได้กำลังขาออก 30 hp <strong>เฉพาะที่ 8 kHz เท่านั้น</strong> · ที่ 16 kHz เหลือ 20 hp</td></tr>
+            <tr><td style="border:none;padding-left:0">รุ่น SiC</td><td style="border:none">ได้ 30 hp <strong>ตลอดช่วง 8–16 kHz</strong></td></tr>
+            <tr><td style="border:none;padding-left:0"><strong>ผลที่ได้</strong></td><td style="border:none">ฮีตซิงก์ลดเหลือ <strong>1 ใน 3</strong> ของขนาดเดิม</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:14px;color:var(--ink-3)">
+        <span class="src">DOE 2015 · §2.1</span> — สังเกตว่า <strong>SiC ยังอยู่ในช่วงหลัก kHz ไม่ใช่ MHz</strong> ต่างจาก GaN อย่างชัดเจน
+      </p>
+    </div>
+
+    <div class="box">
+      <span class="box-tag">ปลายสุดของ GaN</span>
+      <p style="font-size:15.5px">
+        รายงาน DOE ยกตัวอย่างวงจรบัก 12 V → 1.2 V ที่ใช้ <strong>EPC eGaN FET เดินที่ 1 MHz</strong>
+        เพื่อแสดงผลของอินดักแตนซ์ปรสิตต่อประสิทธิภาพ <span class="src">DOE 2015 · Fig.7</span>
+        และเอกสาร Li (2023) อ้างถึงตัวแปลงเรโซแนนซ์ที่ <strong>8 MHz</strong> ให้ความหนาแน่นกำลัง 150 W/in³
+      </p>
+    </div>
+
+    <h3>7.3 ⚡ ความถี่สำคัญกว่าวัสดุ — ข้อค้นพบที่ตรงกับงานวิจัยของเรามากที่สุด</h3>
+    <p>
+      Li et al. รายงานผลการเปรียบเทียบสองแบบซึ่งเมื่อวางคู่กันแล้วให้ข้อสรุปที่สำคัญมาก
+    </p>
+
+    <blockquote>
+      “the differences between <strong>Si IGBT (switching at 20 kHz) and SiC MOSFET (switching at 20 kHz)</strong> spectra are <strong>almost imperceptible below 14 MHz</strong>. However … between 14 and 30 MHz, the SiC MOSFET drive shows higher EMI levels than its Si counterparts, with <strong>up to a 5 dB increase</strong> in emissions observed at 30 MHz.”
+      <cite>Li et al. (2023), p.2125 — อ้างข้อมูลจาก [28]</cite>
+    </blockquote>
+
+    <blockquote>
+      “Moreover, SiC devices have the capability to operate at higher frequencies … where the EMI at <strong>200 kHz switching frequency is over 10 dB higher</strong> than the EMI at 20 kHz.”
+      <cite>Li et al. (2023), p.2125</cite>
+    </blockquote>
+
+    <div class="box bronze">
+      <span class="box-tag">เอาสองย่อหน้ามาวางคู่กัน</span>
+      <div class="tw" style="border:none;background:transparent">
+        <table style="min-width:0">
+          <tbody>
+            <tr>
+              <td style="border:none;padding-left:0"><strong>เปลี่ยนวัสดุอย่างเดียว</strong><br><span style="color:var(--ink-3);font-size:14px">Si → SiC ที่ 20 kHz เท่ากัน</span></td>
+              <td style="border:none" class="n"><strong>≤ 5 dB</strong><br><span style="color:var(--ink-3);font-size:13px">และต่ำกว่า 14 MHz แทบไม่ต่างเลย</span></td>
+            </tr>
+            <tr>
+              <td style="border:none;padding-left:0"><strong>เปลี่ยนความถี่อย่างเดียว</strong><br><span style="color:var(--ink-3);font-size:14px">SiC 20 kHz → 200 kHz</span></td>
+              <td style="border:none" class="n"><strong>&gt; 10 dB</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>จุดทำงานมีผลต่อ EMI มากกว่าตัววัสดุ</strong> — การเปลี่ยนไปใช้ WBG ไม่ได้ทำให้ EMI แย่ลงมากนักหากยังเดินที่ความถี่เดิม
+        สิ่งที่ทำให้แย่ลงจริงคือการ<strong>ใช้ประโยชน์จาก WBG ด้วยการเร่งความถี่</strong>
+      </p>
+      <p>
+        นี่เป็นเหตุผลเชิงวรรณกรรมที่รองรับการออกแบบการทดลองของงานวิจัยนี้โดยตรง —
+        การแยก <strong>Case 1A (เปลี่ยน dv/dt ตรึงความถี่)</strong> ออกจาก <strong>Case 1B (เปลี่ยนความถี่ ตรึง dv/dt)</strong>
+        ไม่ใช่ความละเอียดเกินจำเป็น แต่เป็นการแยกตัวแปรที่มีขนาดผลต่างกันอย่างน้อยสองเท่า
+      </p>
+    </div>
+
+    <h3>7.4 อุณหภูมิ</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th class="n">วัสดุ</th><th>ช่วงที่ระบุ</th><th>แหล่ง</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="n">SiC</td>
+            <td><strong>25–175 °C</strong> ตาม datasheet ของอุปกรณ์ที่ขายจริง</td>
+            <td><span class="src">Li 2023 · p.2123</span></td>
+          </tr>
+          <tr>
+            <td class="n">SiC</td>
+            <td><strong>25–450 °C</strong> ในงานวิจัย — บักคอนเวอร์เตอร์ที่ใช้ SiC JFET + SiC SBD</td>
+            <td><span class="src">Li 2023 · p.2123 อ้าง [22]</span></td>
+          </tr>
+          <tr>
+            <td class="n">SiC</td>
+            <td>ใช้ในสภาพแวดล้อม <strong>&gt;125 °C</strong> — อากาศยาน โซลาร์ UPS ยานยนต์ไฟฟ้า มอเตอร์ไดรฟ์ และการให้ความร้อนแบบเหนี่ยวนำ</td>
+            <td><span class="src">Li 2023 · p.2122 · §2.1</span></td>
+          </tr>
+          <tr>
+            <td class="n">Si · GaN</td>
+            <td><span class="src none">ไม่มีแหล่ง</span> ไม่มีเอกสารใดในกองนี้ระบุช่วงอุณหภูมิของ Si หรือ GaN ไว้เป็นตัวเลข</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.5 ระบบจริงที่เอกสารอ้างถึง</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>ระบบ</th><th class="n">พิกัด</th><th>แหล่ง</th></tr></thead>
+        <tbody>
+          <tr><td>LLC สำหรับดาต้าเซ็นเตอร์</td><td class="n">1 MHz · 3 kW · 400 V→48 V</td><td><span class="src">Li 2023 · ref [5]</span></td></tr>
+          <tr><td>Resonant converter + synchronous rectifier</td><td class="n">10 MHz · แรงดันต่ำ</td><td><span class="src">Li 2023 · ref [6]</span></td></tr>
+          <tr><td>Zero-voltage-switching converter</td><td class="n">20 kW</td><td><span class="src">Li 2023 · ref [16]</span></td></tr>
+          <tr><td>Server power supply + integrated magnetics</td><td class="n">1 kW</td><td><span class="src">Li 2023 · refs</span></td></tr>
+          <tr><td>GaN resonant DC/DC</td><td class="n">8 MHz · 150 W/in³ · &gt;96%</td><td><span class="src">Li 2023 · ref [32]</span></td></tr>
+          <tr><td>GaN AC/DC</td><td class="n">MHz · ลด bus capacitance 50% · ประสิทธิภาพลด &lt;1%</td><td><span class="src">Li 2023 · ref [31]</span></td></tr>
+          <tr><td>GaN active clamp flyback</td><td class="n">≈1 MHz · 65 W · &gt;40 W/in³</td><td><span class="src">Huang 2016</span></td></tr>
+          <tr><td>SiC full-bridge LLC ระบบราง</td><td class="n">30 kHz · 50 kW · 1.7 kV</td><td><span class="src">Liu 2025</span></td></tr>
+          <tr><td>SiC medium-voltage DC-AC</td><td class="n">10 kV</td><td><span class="src">Jia 2024</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.6 ย่านความถี่ของมาตรฐานที่ต้องวัด</h3>
+    <blockquote>
+      “the radiated EMI limit starts from <strong>150 kHz to 30 MHz with 9-kHz resolution bandwidth (RBW)</strong> and <strong>above 30 MHz with 120-kHz RBW</strong>. In a regular 3-m semianechoic chamber, for CISPR25 and MIL-STD-461G, from 150 kHz to 30 MHz …”
+      <cite>Ma et al. (2024), IEEE JESTPE 12(1):675, §I</cite>
+    </blockquote>
+    <p style="font-size:14.5px;color:var(--ink-3)">
+      ค่า RBW 9 kHz นี้เป็นตัวกำหนดความละเอียดความถี่ขั้นต่ำที่การจำลองต้องทำได้
+      จึงเป็นที่มาของข้อกำหนดเวลาซิมรวมในระเบียบวิธีวิจัย
+    </p>
+
+    <div class="box alert">
+      <span class="box-tag">สิ่งที่ไม่มีในกองเอกสารนี้</span>
+      <p>
+        <strong>ไม่มีเอกสารใดให้ตารางช่วงการใช้งานของทั้งสามวัสดุแบบรวบยอด</strong>
+        (เช่น “Si ใช้ที่ x–y kHz, SiC ที่ a–b kHz, GaN ที่ c–d MHz”)
+        ตารางในหัวข้อ 7.2 จึงเป็นการรวบรวมจุดข้อมูลรายชิ้นจากหลายเอกสาร ไม่ใช่ช่วงที่ผู้เขียนคนใดประกาศไว้
+      </p>
+      <p>
+        หากต้องการอ้างช่วงการใช้งานแบบทั่วไปในวิทยานิพนธ์ ต้องหาเอกสารสำรวจตลาดหรือ roadmap เพิ่ม —
+        <strong>Shenai (2015)</strong> “Future prospects of wide bandgap (WBG) semiconductor power switching devices”
+        ซึ่งเป็นอ้างอิงลำดับที่ [1] ของ Li น่าจะมีข้อมูลส่วนนี้
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 ═══ -->
+<section>
+  <p class="sec-n">08</p>
+  <h2>ผลกระทบต่อ EMI ตามที่เอกสารระบุ</h2>
+  <p class="sec-lede">
+    ทั้งหมดในหัวข้อนี้เป็นข้อความที่ยกมาจากเอกสารต้นฉบับ ไม่ใช่การตีความของผู้เรียบเรียง
+  </p>
+
+  <div class="body">
+    <blockquote>
+      “Although SiC and GaN devices have higher temperature resistance and faster switching speeds compared to Si devices, they come with new challenges. <strong>The high dv/dt and di/dt values leads to switching oscillations, high-frequency ringing, and electromagnetic interference (EMI) concerns</strong>, hindering the mainstream adoption of SiC MOSFETs in power electronics applications.”
+      <cite>Li et al. (2023), p.2121–2122</cite>
+    </blockquote>
+
+    <blockquote>
+      “when the switching frequency f<sub>s</sub> increase, <strong>the EMI spectral envelope will start with the rightward f<sub>s</sub> and move up in the mid and high-frequency range</strong>.”
+      <cite>Li et al. (2023), p.2123, §2.1</cite>
+    </blockquote>
+
+    <blockquote>
+      “In WBG systems, <strong>the parasitic and coupling effects become dominant</strong> due to the high switching frequency and the compact system size, which creates uncontrolled propagation paths that degrade the systems' EMI performance significantly.”
+      <cite>Jia, Xue, Cui (2024), IEEE OJPEL 5:352, Abstract</cite>
+    </blockquote>
+
+    <blockquote>
+      “With the application of wide-bandgap devices and planar transformers in isolated power converters, the converters exhibit <strong>high dv/dt and large parasitic capacitance</strong>, and severe common-mode (CM) noise is generated.”
+      <cite>Xie (2026), Chinese J. Electr. Eng. 12(2):66, Abstract</cite>
+    </blockquote>
+
+    <blockquote>
+      “the voltage ringing causes high voltage slew rate which has <strong>significant impact on EMI noise, especially at 10~30 MHz range</strong>.”
+      <cite>Huang et al. (2016), IEEE APEC, p.2334, §1</cite>
+    </blockquote>
+
+    <blockquote>
+      “the high frequency noise, in the range of 10~30 MHz, is also significantly reduced. <strong>It is usually difficult to be attenuated by filters since the characteristic of CM choke turns to be poor due to core material permeability drop and parasitic impact at that frequency range.</strong>”
+      <cite>Huang et al. (2016), IEEE APEC, p.2337, §IV-A</cite>
+    </blockquote>
+
+    <blockquote>
+      “SiC power devices operate at higher switching frequencies … leading to <strong>more pronounced dv/dt and high-frequency CM noise</strong>.”
+      <cite>Liu et al. (2025), Int. J. Circuit Theory Appl. 53(4):2109</cite>
+    </blockquote>
+
+    <div class="box bronze">
+      <span class="box-tag">ข้อจำกัดของทางแก้ที่ Li ระบุไว้</span>
+      <p>
+        Li ระบุว่า RC snubber และ ferrite bead เป็นวิธีดั้งเดิมในการหน่วงการแกว่งความถี่สูง แต่
+        <em>“their use can lead to <strong>significant losses, particularly in high power density designs</strong>. As a result, it is crucial to balance the effectiveness of EMI suppression and the resulting losses”</em>
+      </p>
+      <p style="font-size:14px;color:var(--ink-3)"><span class="src">Li 2023 · §3.4</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 09 ═══ -->
+<section>
+  <p class="sec-n">09</p>
+  <h2>สิ่งที่ยังไม่มีแหล่งอ้างอิงในกองเอกสารนี้</h2>
+  <p class="sec-lede">
+    รายการต่อไปนี้เป็นข้อจำกัดที่มักถูกกล่าวถึงในวงการอิเล็กทรอนิกส์กำลัง
+    แต่ <strong>ไม่ปรากฏในเอกสารฉบับใดในโฟลเดอร์ Thesis</strong> — ผมตรวจด้วยการค้นคำสำคัญในข้อความเต็มของทุกไฟล์แล้ว
+    หากจะเขียนเรื่องเหล่านี้ในวิทยานิพนธ์ ต้องหาเอกสารเพิ่มก่อน
+  </p>
+
+  <div class="body">
+    <div class="box alert">
+      <span class="box-tag">ผลการตรวจ</span>
+      <p>
+        ค้นคำว่า <span class="n">current collapse</span>, <span class="n">dynamic on-resistance</span>,
+        <span class="n">avalanche</span>, <span class="n">gate oxide</span>, <span class="n">threshold</span>,
+        <span class="n">cascode</span>, <span class="n">normally-on</span>, <span class="n">reverse recovery</span>,
+        <span class="n">short circuit</span> ในข้อความเต็มของ Li et al. (2023) ซึ่งเป็นบทความสำรวจ WBG ที่ครอบคลุมที่สุดในกองนี้
+        — <strong>พบจำนวนครั้งเท่ากับศูนย์ทั้งหมด</strong>
+      </p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">Permittivity (ε<sub>r</sub>) และปัญหาความเชื่อถือได้ของ gate oxide ใน SiC</div>
+        <p class="gap-where"><b>ทำไมสำคัญ:</b> เป็นคำอธิบายเชิงฟิสิกส์ว่าทำไม SiC MOSFET ถึงมีปัญหาด้าน gate oxide<br><b>ต้องหาจาก:</b> ตำราฟิสิกส์อุปกรณ์ หรือเอกสารเฉพาะทางด้าน SiC MOSFET reliability — ตารางที่ 1 ของ Li ไม่มีคอลัมน์ ε<sub>r</sub></p>
+      </div>
+
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">Channel mobility ของ SiC ที่ต่ำกว่า bulk mobility มาก</div>
+        <p class="gap-where"><b>ทำไมสำคัญ:</b> อธิบายว่าทำไม R<sub>on</sub> จริงของ SiC MOSFET สูงกว่าที่ทฤษฎีวัสดุบอก<br><b>ต้องหาจาก:</b> เอกสารด้าน SiC/SiO₂ interface — ตารางที่ 1 ให้เฉพาะค่า bulk (650)</p>
+      </div>
+
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">Current collapse / dynamic R<sub>on</sub> ของ GaN</div>
+        <p class="gap-where"><b>ทำไมสำคัญ:</b> ทำให้การสูญเสียจริงสูงกว่าที่คำนวณจาก R<sub>on</sub> ใน datasheet<br><b>ต้องหาจาก:</b> เอกสารเฉพาะทางด้าน GaN HEMT trapping</p>
+      </div>
+
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">การไม่มีความสามารถ avalanche ของ GaN</div>
+        <p class="gap-where"><b>ทำไมสำคัญ:</b> กระทบการออกแบบ margin แรงดันและวงจรป้องกัน<br><b>ต้องหาจาก:</b> datasheet ของอุปกรณ์ GaN โดยตรง หรือเอกสาร reliability</p>
+      </div>
+
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">โครงสร้าง normally-on, cascode และ p-GaN gate</div>
+        <p class="gap-where"><b>ทำไมสำคัญ:</b> กำหนดว่าวงจรขับเกตต้องออกแบบอย่างไร และ cascode นำ reverse recovery ของ Si กลับเข้ามาหรือไม่<br><b>มีเบาะแสในกองนี้:</b> Cao et al. (2021) เขียนว่า <em>“A negative voltage must be applied to gate-to-source of this GaN device”</em> ซึ่งเป็นหลักฐานทางอ้อมว่าการขับเกต GaN ต้องระวังเป็นพิเศษ แต่ไม่ได้อธิบายกลไก</p>
+      </div>
+
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">เวลาทน short circuit ของแต่ละวัสดุ</div>
+        <p class="gap-where"><b>ต้องหาจาก:</b> เอกสารด้าน protection หรือ datasheet</p>
+      </div>
+
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">ค่า dv/dt ของอุปกรณ์ Si และ SiC</div>
+        <p class="gap-where"><b>สถานะ:</b> มีเพียง <strong>20 V/ns ของ GaN จาก Yao (2021)</strong> เท่านั้นที่อ้างอิงได้<br><b>ผลต่องานวิจัย:</b> ในการทดลอง Case 1A ที่ต้องเทียบ dv/dt แบบ Si กับแบบ GaN <strong>ค่าฝั่ง Si ต้องหาแหล่งเพิ่มหรือกำหนดเป็นช่วงที่ประกาศไว้ชัดเจนว่าเป็นสมมติฐาน</strong></p>
+      </div>
+
+      <div class="gap-item">
+        <span class="src none">ไม่มีแหล่ง</span>
+        <div class="gap-claim">Baliga Figure of Merit และความเข้มข้นพาหะภายใน n<sub>i</sub></div>
+        <p class="gap-where"><b>สถานะ:</b> คำนวณจากตารางที่ 1 ได้บางส่วน แต่ชื่อและนิยามอย่างเป็นทางการต้องอ้างจากตำรา</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="box-tag">เอกสารที่ควรหาเพิ่มเพื่อปิดช่องว่างข้างต้น</span>
+      <ul class="clean">
+        <li><strong>Millán, Godignon, Perpiñà, Pérez-Tomás, Rebollo</strong> — “A survey of wide bandgap power semiconductor devices,” <em>IEEE Trans. Power Electron.</em> 29(5):2155–2163, 2014 · <span class="n">เป็นแหล่งต้นทางของตารางที่ 1 โดยตรง</span></li>
+        <li><strong>Oswald, Anthony, McNeill, Stark</strong> — “An experimental investigation of the tradeoff between switching losses and EMI generation with hard switched all-Si, Si-SiC, and all-SiC device combinations,” <em>IEEE Trans. Power Electron.</em> 29(5):2393–2407, 2014 · <span class="n">อีกแหล่งของตารางที่ 1 และตรงกับหัวข้อ EMI ที่สุด</span></li>
+        <li><strong>Zhang &amp; Wang</strong> — “A survey of EMI research in power electronics systems with wide-bandgap semiconductor devices,” <em>IEEE JESTPE</em> 8(1):626–643, 2020 · <span class="n">ถูกอ้างทั้งใน Jia (2024) และ Yao (2021)</span></li>
+        <li><strong>Shenai, K.</strong> — “Future prospects of wide bandgap (WBG) semiconductor power switching devices,” <em>IEEE Trans. Electron Devices</em> 62(2):248–257, 2015 · <span class="n">อ้างอิงลำดับที่ [1] ของ Li</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10 ═══ -->
+<section>
+  <p class="sec-n">10</p>
+  <h2>สรุปข้อจำกัดที่อ้างอิงได้</h2>
+
+  <div class="body">
+    <div class="datablock">
+      <div class="datablock-head">
+        <span class="datablock-title">ข้อจำกัดที่มีหลักฐานในกองเอกสารนี้</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th class="n">วัสดุ</th><th>ข้อจำกัด</th><th>หลักฐาน</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="n"><strong>Si</strong></td>
+              <td>ชนขีดจำกัดทางกายภาพแล้ว</td>
+              <td>“traditional Si-based power semiconductor devices have <strong>reached their physical limits</strong>” <span class="src">Li 2023 · p.2121</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>Si</strong></td>
+              <td>C ปรสิตสูงกว่ามาก จึงสวิตช์ช้ากว่า</td>
+              <td>ที่ 650 V เท่ากัน C<sub>rss</sub> = 270 pF เทียบ SiC 13 pF และ GaN 4 pF <span class="src">Li 2023 · Table 2</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>SiC</strong></td>
+              <td>อุณหภูมิใช้งานถูกจำกัดด้วยแพ็กเกจ ไม่ใช่วัสดุ</td>
+              <td>datasheet จำกัดที่ 25–175 °C ทั้งที่มีการทดสอบถึง 450 °C <span class="src">Li 2023 · p.2123</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>SiC</strong></td>
+              <td>mobility ต่ำกว่า Si</td>
+              <td>650 เทียบ 1500 cm²/(V·s) <span class="src">Li 2023 · Table 1</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>SiC</strong></td>
+              <td>dv/dt และ di/dt สูงจนขัดขวางการนำไปใช้จริง</td>
+              <td>“<strong>hindering the mainstream adoption</strong> of SiC MOSFETs” <span class="src">Li 2023 · p.2121</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>GaN</strong></td>
+              <td><strong>นำความร้อนแย่กว่า Si</strong></td>
+              <td>1.3 เทียบ 1.5 W/(cm·K) <span class="src">Li 2023 · Table 1</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>GaN</strong></td>
+              <td>จำกัดอยู่ที่แรงดันและกำลังต่ำ</td>
+              <td>“the mainstream voltage level is <strong>650 V</strong> … mainly used at lower voltage levels and lower power fields” <span class="src">Li 2023 · p.2123</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>GaN</strong></td>
+              <td>ต้องใช้แรงดันเกตลบ</td>
+              <td>“A <strong>negative voltage must be applied</strong> to gate-to-source of this GaN device” <span class="src">Cao 2021 · p.279</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>GaN</strong></td>
+              <td>การออกแบบชิ้นส่วนแม่เหล็กซับซ้อนขึ้น</td>
+              <td>“the design of magnetic components commonly used in soft switching is more complex, <strong>it is not conducive to large-scale modelling</strong>” <span class="src">Li 2023 · p.2123</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>WBG ทั้งคู่</strong></td>
+              <td>ปรสิตและการคู่ควบกลายเป็นตัวครองระบบ</td>
+              <td>“the parasitic and coupling effects <strong>become dominant</strong>” <span class="src">Jia 2024 · Abstract</span></td>
+            </tr>
+            <tr>
+              <td class="n"><strong>WBG ทั้งคู่</strong></td>
+              <td>ย่าน 10–30 MHz ตัวกรองแก้ไม่ได้</td>
+              <td>“difficult to be attenuated by filters since the characteristic of CM choke turns to be poor” <span class="src">Huang 2016 · p.2337</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="box bronze">
+      <span class="box-tag">ข้อสรุปที่ตามมาจากหลักฐานข้างต้น</span>
+      <p>
+        ข้อจำกัดของ Si เป็นข้อจำกัดทางกายภาพที่ Li ระบุว่า <strong>ถึงขีดจำกัดแล้ว</strong>
+        ขณะที่ข้อจำกัดของ SiC ที่ระบุได้จากกองเอกสารนี้เป็นเรื่องแพ็กเกจและ mobility
+        และของ GaN เป็นเรื่องการนำความร้อนกับพิกัดแรงดัน — <strong>ทั้งสองกลุ่มหลังเป็นข้อจำกัดด้านเทคโนโลยีการผลิต ไม่ใช่ด้านทฤษฎี</strong>
+      </p>
+      <p>
+        ในทางกลับกัน ข้อจำกัดร่วมที่ปรากฏในทุกเอกสารและ<strong>ไม่มีทางหลีกเลี่ยงได้</strong> คือ
+        dv/dt ที่สูงขึ้นและ EMI ที่รุนแรงขึ้น ซึ่งเป็นผลโดยตรงจากสนามพังทลายที่สูงและ C ปรสิตที่ต่ำ —
+        คุณสมบัติชุดเดียวกับที่ทำให้ WBG มีคุณค่า
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>เอกสารที่ใช้เรียบเรียง — ตรวจสอบจากไฟล์ PDF ต้นฉบับในโฟลเดอร์ Thesis ทุกฉบับ</strong></p>
+  <ol>
+    <li><strong>C. Li, Q. Ma, Y. Tong, J. Wang, P. Xu</strong>, “A survey of conductive and radiated EMI reduction techniques in power electronics converters across wide-bandgap devices,” <em>IET Power Electronics</em>, vol. 16, no. 13, pp. 2121–2137, 2023. DOI 10.1049/pel2.12532 — <strong>OPEN ACCESS · แหล่งหลักของตารางที่ 1 และ 2</strong></li>
+    <li><strong>X. Huang, J. Feng, W. Du, F. C. Lee, Q. Li</strong>, “Design consideration of MHz active clamp flyback converter with GaN devices for low power adapter application,” <em>IEEE APEC</em>, 2016, pp. 2334–2341.</li>
+    <li><strong>J. Yao, Y. Li, S. Wang, X. Huang, X. Lyu</strong>, “Modeling and reduction of radiated EMI in a GaN IC-based active clamp flyback adapter,” <em>IEEE Trans. Power Electron.</em>, vol. 36, no. 5, pp. 5440–5449, May 2021.</li>
+    <li><strong>Y. Cao, Y. Chen, X. Huang, P. Ren, W. Chen, X. Yang</strong>, “EMI noise reduction in GaN-based full-bridge LLC converter,” <em>IEEE WiPDA Asia</em>, 2021, pp. 276–280.</li>
+    <li><strong>N. Jia, L. Xue, H. Cui</strong>, “Mitigating EMI noise in propagation paths: Review of parasitic and coupling effects in power electronic packages, filters, and systems,” <em>IEEE Open J. Power Electron.</em>, vol. 5, pp. 352–366, 2024.</li>
+    <li><strong>L. Xie</strong>, “Overview of common-mode noise cancellation techniques for isolated power converters,” <em>Chinese J. Electrical Engineering</em>, vol. 12, no. 2, pp. 66–77, 2026.</li>
+    <li><strong>X. Liu, S. He, R. Ma, S. Yang, Y. Xi, L. Diao</strong>, “An asymmetrical cancellation method for common mode voltage in full-bridge LLC converter utilizing nonideal transformer,” <em>Int. J. Circuit Theory Appl.</em>, vol. 53, no. 4, pp. 2109–2122, 2025.</li>
+    <li style="border-left:2px solid var(--bronze);padding-left:10px"><strong>S. M. S. H. Rafin, R. Ahmed, M. A. Haque, M. K. Hossain, M. A. Haque, O. A. Mohammed</strong>, “Power electronics revolutionized: A comprehensive analysis of emerging wide and ultrawide bandgap devices,” <em>Micromachines</em>, vol. 14, no. 11, art. 2045, 2023. DOI 10.3390/mi14112045 — <strong>OPEN ACCESS (CC BY) · แหล่งของเส้นเวลาในหัวข้อ 01</strong></li>
+    <li style="border-left:2px solid var(--bronze);padding-left:10px"><strong>U.S. Department of Energy</strong>, “Wide Bandgap Power Electronics — Technology Assessment,” <em>Quadrennial Technology Review</em>, Ch. 8, Feb. 2015. — <strong>เอกสารสาธารณะ · ⚠️ ฉบับที่ใช้มีตรา DRAFT — PRE-DECISIONAL ควรตรวจกับฉบับสมบูรณ์ก่อนอ้างอิง</strong></li>
+    <li><strong>Y. Bai, X. Yang, D. Zhang, X. Li, W. Chen, W. Hu</strong>, “Conducted EMI mitigation schemes in isolated switching-mode power supply without the need of a Y-capacitor,” <em>IEEE Trans. Power Electron.</em>, vol. 32, no. 4, pp. 2687–2703, 2017.</li>
+    <li><strong>K. Fu, W. Chen</strong>, “Balance winding scheme to reduce common-mode noise in flyback transformers,” <em>J. Power Electron.</em>, vol. 19, no. 1, pp. 296–306, 2019.</li>
+    <li><strong>T. Wang, C. Shao, Q. Liu, L. Liao, Q. Qian, D. Ding</strong>, “An EMI-optimized transformer for De-Y flyback converter with low common-mode noise,” <em>IEEJ Trans.</em>, vol. 16, pp. 1115–1123, 2021.</li>
+  </ol>
+  <p style="margin-top:18px">
+    เอกสารนี้เรียบเรียงเพื่อใช้ประกอบการศึกษาส่วนตัว ตัวเลขทุกค่ามาจากเอกสารต้นฉบับที่ระบุไว้
+    การนำไปอ้างอิงในวิทยานิพนธ์ควรอ้างจากต้นฉบับโดยตรง และสำหรับตารางที่ 1 ควรตามไปยังแหล่งปฐมภูมิที่ Li อ้างไว้
+  </p>
+</footer>
+
+</div>

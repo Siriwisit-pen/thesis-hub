@@ -1,0 +1,120 @@
+{
+  "site": {
+    "title": "Thesis Hub",
+    "subtitle": "หน้าอ่านประกอบวิทยานิพนธ์ · Common-mode EMI ในหม้อแปลง flyback เมื่อเปลี่ยนจาก Si เป็น GaN",
+    "repo": "https://github.com/Siriwisit-pen/thesis-hub",
+    "updated": "2026-09-21"
+  },
+  "categories": [
+    {
+      "id": "basics",
+      "title": "พื้นฐาน",
+      "blurb": "อ่านก่อน เพื่อให้เห็นภาพว่า EMI เกิดอย่างไร และทำไม GaN ทำให้ปัญหาเปลี่ยนไป"
+    },
+    {
+      "id": "proposal",
+      "title": "หัวข้อวิทยานิพนธ์",
+      "blurb": "คำถามวิจัยและเหตุผลที่ต้องทำ"
+    },
+    {
+      "id": "literature",
+      "title": "วรรณกรรม",
+      "blurb": ""
+    },
+    {
+      "id": "experiment",
+      "title": "ออกแบบการทดลอง",
+      "blurb": ""
+    },
+    {
+      "id": "simulation",
+      "title": "บันทึกการจำลอง",
+      "blurb": ""
+    },
+    {
+      "id": "assessment",
+      "title": "ประเมินและสรุป",
+      "blurb": ""
+    }
+  ],
+  "pages": [
+    {
+      "slug": "emi-explainer",
+      "category": "basics",
+      "order": 1,
+      "src": "src/basics/emi-explainer.html",
+      "title": "EMI Noise ใน Switching Power Supply",
+      "desc": "เลือกโหมด Common-Mode หรือ Differential-Mode แล้วไล่ดูทีละแท็บ วงจรจะไฮไลต์จุดที่เกิด noise และจุดที่หักล้างได้",
+      "kind": "โต้ตอบได้",
+      "tags": [
+        "CM",
+        "DM",
+        "flyback",
+        "LLC"
+      ],
+      "updated": "2026-08-19"
+    },
+    {
+      "slug": "emi-emc-study-guide",
+      "category": "basics",
+      "order": 2,
+      "src": "src/basics/emi-emc-study-guide.html",
+      "title": "คู่มือ EMI/EMC ตัวแปลงไฟฟ้ากำลัง",
+      "desc": "ตั้งแต่ EMI คืออะไร ทำไมสวิตช์เร็วทำให้แย่ลง มาตรฐานและการวัด ไปจนถึงการสร้างแบบจำลองและวิธีลดแบบคลาสสิก",
+      "kind": "คู่มือยาว",
+      "tags": [
+        "EMI",
+        "EMC",
+        "มาตรฐาน",
+        "การวัด"
+      ],
+      "updated": "2026-08-26"
+    },
+    {
+      "slug": "cm-noise-field-guide",
+      "category": "basics",
+      "order": 3,
+      "src": "src/basics/cm-noise-field-guide.html",
+      "title": "CM Noise Field Guide",
+      "desc": "Common-mode noise ทั้งระบบ: เกิดอย่างไร 4 กลุ่มเทคนิคที่ใช้ลด ต้นทุนเทียบประสิทธิภาพของ 14 เทคนิคย่อย และ 23 ปีของการพัฒนา",
+      "kind": "ภาพรวมเทคนิค",
+      "tags": [
+        "CM",
+        "balance winding",
+        "วรรณกรรม"
+      ],
+      "updated": "2026-08-24"
+    },
+    {
+      "slug": "si-sic-gan",
+      "category": "basics",
+      "order": 4,
+      "src": "src/basics/si-sic-gan.html",
+      "title": "Si · SiC · GaN",
+      "desc": "เทียบสมบัติวัสดุและค่าปรสิตของสารกึ่งตัวนำกำลังสามชนิด อ้างอิงเฉพาะตัวเลขที่ปรากฏในเอกสารวิจัย",
+      "kind": "ตารางเทียบ",
+      "tags": [
+        "Si",
+        "SiC",
+        "GaN",
+        "ค่าปรสิต"
+      ],
+      "updated": "2026-09-04"
+    },
+    {
+      "slug": "thesis-topic",
+      "category": "proposal",
+      "order": 1,
+      "src": "src/proposal/thesis-topic.html",
+      "title": "ทริคหักล้าง EMI กับ GaN",
+      "desc": "ทริคหักล้างสัญญาณรบกวนในหม้อแปลงจะยังใช้ได้ไหมเมื่อสวิตช์เร็วขึ้น และจะวัดคำตอบอย่างไร",
+      "kind": "ข้อเสนอหัวข้อ",
+      "tags": [
+        "balance winding",
+        "GaN",
+        "คำถามวิจัย"
+      ],
+      "updated": "2026-09-02"
+    }
+  ]
+}

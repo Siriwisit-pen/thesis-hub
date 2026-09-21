@@ -1,0 +1,992 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>CM Noise Field Guide</title>
+<style>
+  :root{
+    --bg:#EEF1E6;
+    --surface:#F9FAF3;
+    --surface-2:#E3E8D6;
+    --ink:#16211D;
+    --ink-muted:#54604F;
+    --border:#CBD3BB;
+    --copper:#B4602A;
+    --copper-strong:#8F4B1E;
+    --copper-soft:#E7C6A8;
+    --teal:#2C6E67;
+    --bad:#AE3A2D;
+    --g1:#5B6B3B;
+    --g2:#356661;
+    --g3:#8F4B1E;
+    --g4:#6B5079;
+    --shadow:0 1px 2px rgba(22,33,29,.06), 0 8px 24px rgba(22,33,29,.06);
+    --radius:3px;
+    --font-display:'Chakra Petch','IBM Plex Sans Thai',sans-serif;
+    --font-body:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;
+    --font-mono:'IBM Plex Mono','IBM Plex Sans Thai',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10160F;
+      --surface:#171F17;
+      --surface-2:#1F2B1E;
+      --ink:#E9EEE3;
+      --ink-muted:#A7B29C;
+      --border:#2E3B2A;
+      --copper:#E0904F;
+      --copper-strong:#F0AC72;
+      --copper-soft:#4A3222;
+      --teal:#5FB0A6;
+      --bad:#E27562;
+      --g1:#A3B87C;
+      --g2:#7FC2BB;
+      --g3:#E0904F;
+      --g4:#B79ACB;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 28px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10160F;
+    --surface:#171F17;
+    --surface-2:#1F2B1E;
+    --ink:#E9EEE3;
+    --ink-muted:#A7B29C;
+    --border:#2E3B2A;
+    --copper:#E0904F;
+    --copper-strong:#F0AC72;
+    --copper-soft:#4A3222;
+    --teal:#5FB0A6;
+    --bad:#E27562;
+    --g1:#A3B87C;
+    --g2:#7FC2BB;
+    --g3:#E0904F;
+    --g4:#B79ACB;
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 28px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16.5px;
+    line-height:1.78;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--copper-soft);color:var(--copper-strong);}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:600;
+    line-height:1.25;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+  p{margin:0 0 1em 0;max-width:66ch;}
+  p:last-child{margin-bottom:0;}
+  a{color:var(--copper-strong);}
+  strong{font-weight:600;}
+  code, .mono{font-family:var(--font-mono);}
+
+  .eyebrow{
+    font-family:var(--font-display);
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--copper);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:.5em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:2px;
+    background:var(--copper);
+    display:inline-block;
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Nav ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:40;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.toc .inner{
+    max-width:1080px;margin:0 auto;padding:0 28px;
+    display:flex;gap:2px;overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav.toc .inner::-webkit-scrollbar{display:none;}
+  nav.toc a{
+    flex:0 0 auto;
+    font-family:var(--font-display);
+    font-size:12.5px;
+    letter-spacing:.04em;
+    color:var(--ink-muted);
+    text-decoration:none;
+    padding:13px 12px;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  nav.toc a:hover{color:var(--ink);}
+  nav.toc a b{color:var(--copper);font-weight:600;margin-right:.35em;}
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:64px 0 46px;}
+  header.hero .kicker{
+    font-family:var(--font-mono);
+    font-size:13px;color:var(--ink-muted);
+    margin-bottom:18px;
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  header.hero .kicker span{
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:3px 11px;
+    background:var(--surface);
+  }
+  header.hero h1{
+    font-size:clamp(34px,5.6vw,54px);
+    letter-spacing:-.01em;
+    max-width:16ch;
+  }
+  header.hero h1 em{
+    font-style:normal;color:var(--copper);
+  }
+  header.hero .lede{
+    margin-top:20px;
+    font-size:18px;
+    color:var(--ink-muted);
+    max-width:62ch;
+  }
+  .stat-row{
+    display:flex;gap:0;
+    margin-top:36px;
+    border-top:1px solid var(--border);
+    flex-wrap:wrap;
+  }
+  .stat{
+    flex:1 1 140px;
+    padding:16px 20px 0 0;
+    border-right:1px solid var(--border);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .n{
+    font-family:var(--font-mono);
+    font-size:26px;font-weight:600;color:var(--copper-strong);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat .l{font-size:12.5px;color:var(--ink-muted);margin-top:2px;}
+
+  /* ---------- Sections ---------- */
+  section{padding:70px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  section .head{margin-bottom:34px;max-width:70ch;}
+  section h2{font-size:clamp(24px,3.4vw,32px);margin-top:10px;}
+  section .head .lede{color:var(--ink-muted);font-size:16px;margin-top:12px;}
+
+  figure{margin:0;}
+  figure.diagram{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 22px 16px;
+    box-shadow:var(--shadow);
+  }
+  figure.diagram svg{width:100%;height:auto;display:block;}
+  figcaption{
+    font-size:13.5px;color:var(--ink-muted);
+    margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);
+  }
+  figcaption b{color:var(--ink);font-weight:600;}
+
+  svg text{font-family:var(--font-body);}
+  svg .lbl{font-size:11.5px;fill:var(--ink-muted);}
+  svg .lbl-strong{font-size:12px;fill:var(--ink);font-weight:600;}
+  svg .lbl-mono{font-family:var(--font-mono);font-size:11px;fill:var(--ink-muted);}
+  svg .val{font-family:var(--font-mono);}
+
+  /* ---------- Mechanism (section 1) ---------- */
+  .mech-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:26px;align-items:start;}
+  @media (max-width:820px){.mech-grid{grid-template-columns:1fr;}}
+  .mech-notes{display:flex;flex-direction:column;gap:18px;}
+  .mech-note{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--copper);
+    padding:16px 18px;
+    border-radius:var(--radius);
+  }
+  .mech-note .t{font-family:var(--font-display);font-weight:600;font-size:14px;margin-bottom:6px;}
+  .mech-note p{font-size:14.5px;color:var(--ink-muted);}
+
+  /* ---------- Taxonomy ---------- */
+  .tax-map{margin-bottom:40px;}
+  .tax-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:980px){.tax-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.tax-grid{grid-template-columns:1fr;}}
+  .tax-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .tax-card .swatch{
+    height:4px;width:100%;
+  }
+  .tax-card .icon-wrap{
+    padding:18px 18px 4px;
+  }
+  .tax-card .icon-wrap svg{width:100%;height:auto;display:block;}
+  .tax-card .body{padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .tax-card .num{
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);
+  }
+  .tax-card h3{font-size:17px;}
+  .tax-card p{font-size:14px;color:var(--ink-muted);}
+  .tax-card .techs{
+    font-size:12.8px;color:var(--ink);
+    background:var(--surface-2);
+    border-radius:var(--radius);
+    padding:8px 10px;
+    line-height:1.6;
+  }
+  .tax-card .papers{
+    margin-top:auto;padding-top:10px;border-top:1px dashed var(--border);
+    font-size:12.5px;
+  }
+  .tax-card .papers .p-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;}
+  .tax-card .papers .p-name{color:var(--ink-muted);}
+  .tax-card .papers .p-val{font-family:var(--font-mono);color:var(--copper-strong);font-weight:600;white-space:nowrap;}
+
+  .g1 .swatch{background:var(--g1);} .g1 .num,.g1 h3{color:var(--g1);}
+  .g2 .swatch{background:var(--g2);} .g2 .num,.g2 h3{color:var(--g2);}
+  .g3 .swatch{background:var(--g3);} .g3 .num,.g3 h3{color:var(--g3);}
+  .g4 .swatch{background:var(--g4);} .g4 .num,.g4 h3{color:var(--g4);}
+
+  /* ---------- Comparison table ---------- */
+  .table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);}
+  table.cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;}
+  table.cmp th, table.cmp td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+  table.cmp thead th{
+    font-family:var(--font-display);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ink-muted);font-weight:600;background:var(--surface-2);
+    position:sticky;top:0;
+  }
+  table.cmp tbody tr:hover{background:var(--surface-2);}
+  table.cmp td.group-tag{font-size:11px;color:var(--ink-muted);white-space:nowrap;}
+  table.cmp td.name{font-weight:500;white-space:nowrap;}
+  .dots{display:inline-flex;gap:3px;vertical-align:middle;}
+  .dots i{width:7px;height:7px;border-radius:50%;background:transparent;border:1.3px solid var(--ink-muted);display:inline-block;}
+  .dots i.on{background:var(--copper);border-color:var(--copper);}
+  .dots.good i.on{background:var(--teal);border-color:var(--teal);}
+
+  /* ---------- Timeline ---------- */
+  .timeline-wrap{overflow-x:auto;}
+  .timeline-wrap svg{min-width:920px;}
+
+  /* ---------- Gap map ---------- */
+  .legend-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--ink-muted);}
+  .legend-row .li{display:flex;align-items:center;gap:7px;}
+  .legend-row .sw{width:11px;height:11px;display:inline-block;flex:0 0 auto;}
+  .legend-row .sw.circ{border-radius:50%;background:var(--ink-muted);}
+  .legend-row .sw.diam{background:var(--copper);transform:rotate(45deg);}
+
+  /* ---------- Glossary ---------- */
+  .glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;}
+  @media (max-width:700px){.glossary{grid-template-columns:1fr;}}
+  .g-item{padding:16px 0;border-top:1px solid var(--border);}
+  .g-item:nth-child(1),.g-item:nth-child(2){border-top:none;}
+  @media (max-width:700px){.g-item:nth-child(2){border-top:1px solid var(--border);}}
+  .g-item dt{font-family:var(--font-mono);font-weight:600;font-size:14px;color:var(--copper-strong);margin-bottom:4px;}
+  .g-item dd{margin:0;font-size:14px;color:var(--ink-muted);}
+
+  footer{padding:44px 0 70px;}
+  footer .sources{font-size:12.5px;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:20px;line-height:2;}
+  footer .sources b{color:var(--ink);font-weight:500;}
+
+  @media (prefers-reduced-motion: no-preference){
+    section{scroll-margin-top:52px;}
+  }
+  section{scroll-margin-top:52px;}
+</style>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#mech"><b>01</b>กลไก</a>
+    <a href="#measure"><b>02</b>การวัด</a>
+    <a href="#model"><b>03</b>แบบจำลอง</a>
+    <a href="#taxonomy"><b>04</b>4 กลุ่มเทคนิค</a>
+    <a href="#compare"><b>05</b>ตารางเปรียบเทียบ</a>
+    <a href="#timeline"><b>06</b>ไทม์ไลน์</a>
+    <a href="#gap"><b>07</b>ช่องว่าง</a>
+    <a href="#glossary"><b>08</b>ศัพท์</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">
+      <span>Isolated Power Converters</span>
+      <span>Conducted EMI</span>
+      <span>อ้างอิงจาก 7 บทความในโฟลเดอร์ Thesis</span>
+    </div>
+    <h1>ทำความเข้าใจ <em>Common-Mode Noise</em> ทั้งระบบ</h1>
+    <p class="lede">
+      แผนที่เดียวที่รวมกลไกการเกิด CM noise, วิธีวัด, แบบจำลองวงจรรวม, และเทคนิคยกเลิกสัญญาณรบกวนทั้ง 4 กลุ่ม
+      พร้อมโยงกลับไปยังบทความที่อ่านมาแล้วทั้ง 7 ฉบับ และจุดที่ยังเป็นช่องว่างสำหรับ GaN/SiC
+    </p>
+    <div class="stat-row">
+      <div class="stat"><div class="n">4</div><div class="l">กลุ่มเทคนิคหลัก</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">บทความอ้างอิง</div></div>
+      <div class="stat"><div class="n">2003–26</div><div class="l">ช่วงเวลาที่ครอบคลุม</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">บทความที่ใช้ GaN/SiC</div></div>
+    </div>
+  </header>
+
+  <!-- ================= 01 กลไก ================= -->
+  <section id="mech">
+    <div class="head">
+      <div class="eyebrow">01 · กลไก</div>
+      <h2>CM noise เกิดขึ้นได้อย่างไร</h2>
+      <p class="lede">
+        ทุกครั้งที่สวิตช์กำลังเปิด-ปิด จุดต่อของมันจะมีแรงดันเปลี่ยนเร็วมาก (dv/dt) จุดนั้นมักอยู่ใกล้ฮีตซิงก์หรือขดลวดหม้อแปลง
+        ซึ่งมีคาปาซิแตนซ์ปรสิตเล็ก ๆ เชื่อมถึงกราวด์ของเครื่อง กระแสที่ไหลผ่านคาปาซิแตนซ์นี้ (i = C·dv/dt) คือ CM noise
+        มันไม่ไหลวนอยู่ในวงจรเหมือนสัญญาณ Differential-Mode แต่ไหล "รั่ว" ออกไปทางสายไฟทั้งสองเส้นพร้อมกันในทิศทางเดียวกัน แล้ววกกลับผ่านกราวด์
+      </p>
+    </div>
+    <div class="mech-grid">
+      <figure class="diagram">
+        <svg viewBox="0 0 960 430" role="img" aria-label="เส้นทางกระแส CM noise จากจุดสวิตชิ่งผ่านคาปาซิแตนซ์ปรสิตลงกราวด์ แล้ววกกลับผ่าน LISN">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--copper)"/>
+            </marker>
+          </defs>
+          <g stroke="currentColor" fill="none" stroke-width="1.6">
+            <!-- AC source -->
+            <rect x="20" y="185" width="86" height="60" rx="2"/>
+            <path d="M50 225 q8 -14 16 0 q8 14 16 0" stroke-width="1.4"/>
+            <!-- lines to LISN -->
+            <line x1="106" y1="203" x2="176" y2="203"/>
+            <line x1="106" y1="227" x2="176" y2="227"/>
+            <!-- LISN box -->
+            <rect x="176" y="168" width="112" height="96" rx="2"/>
+            <!-- lines to converter -->
+            <line x1="288" y1="203" x2="374" y2="203"/>
+            <line x1="288" y1="227" x2="374" y2="227"/>
+            <!-- converter box -->
+            <rect x="374" y="130" width="292" height="190" rx="2"/>
+            <!-- isolation barrier -->
+            <line x1="520" y1="145" x2="520" y2="305" stroke-dasharray="2 5" stroke-width="1.2"/>
+            <!-- switch symbol -->
+            <rect x="418" y="168" width="30" height="20" rx="1"/>
+            <!-- output lines -->
+            <line x1="666" y1="203" x2="742" y2="203"/>
+            <line x1="666" y1="227" x2="742" y2="227"/>
+            <!-- load box -->
+            <rect x="742" y="185" width="88" height="60" rx="2"/>
+            <!-- receiver stub -->
+            <line x1="232" y1="264" x2="232" y2="300" stroke-dasharray="2 4" stroke-width="1.2"/>
+            <rect x="200" y="300" width="64" height="34" rx="2" stroke-width="1.2"/>
+            <polyline points="208,322 216,310 224,320 232,306 240,318 248,312 256,320" stroke="var(--teal)" stroke-width="1.3"/>
+          </g>
+          <!-- ground plane -->
+          <line x1="60" y1="400" x2="760" y2="400" stroke="currentColor" stroke-width="1.6"/>
+          <g stroke="currentColor" stroke-width="1">
+            <line x1="70" y1="400" x2="60" y2="412"/><line x1="90" y1="400" x2="80" y2="412"/>
+            <line x1="110" y1="400" x2="100" y2="412"/><line x1="130" y1="400" x2="120" y2="412"/>
+            <line x1="150" y1="400" x2="140" y2="412"/><line x1="170" y1="400" x2="160" y2="412"/>
+            <line x1="190" y1="400" x2="180" y2="412"/><line x1="210" y1="400" x2="200" y2="412"/>
+            <line x1="230" y1="400" x2="220" y2="412"/><line x1="250" y1="400" x2="240" y2="412"/>
+            <line x1="270" y1="400" x2="260" y2="412"/><line x1="290" y1="400" x2="280" y2="412"/>
+            <line x1="310" y1="400" x2="300" y2="412"/><line x1="330" y1="400" x2="320" y2="412"/>
+            <line x1="350" y1="400" x2="340" y2="412"/><line x1="370" y1="400" x2="360" y2="412"/>
+            <line x1="390" y1="400" x2="380" y2="412"/><line x1="410" y1="400" x2="400" y2="412"/>
+            <line x1="430" y1="400" x2="420" y2="412"/><line x1="450" y1="400" x2="440" y2="412"/>
+          </g>
+          <!-- Cp: dashed from node A to ground, with capacitor plates -->
+          <line x1="433" y1="188" x2="433" y2="366" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 5"/>
+          <line x1="415" y1="368" x2="451" y2="368" stroke="currentColor" stroke-width="2"/>
+          <line x1="415" y1="374" x2="451" y2="374" stroke="currentColor" stroke-width="2"/>
+          <line x1="433" y1="374" x2="433" y2="400" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 5"/>
+
+          <!-- CM current loop, copper -->
+          <polyline points="433,400 232,400 232,199 374,199 419,199 419,178"
+                     fill="none" stroke="var(--copper)" stroke-width="2.2" marker-end="url(#ah)"/>
+
+          <!-- labels -->
+          <text x="63" y="180" class="lbl-strong">AC Source</text>
+          <text x="63" y="257" class="lbl">แหล่งจ่ายไฟ</text>
+          <text x="194" y="188" class="lbl-strong">LISN</text>
+          <text x="194" y="203" class="lbl">R = 50Ω × 2 สาย</text>
+          <text x="392" y="150" class="lbl-strong">ตัวแปลงที่ทดสอบ (EUT)</text>
+          <text x="392" y="164" class="lbl">isolated converter</text>
+          <text x="454" y="182" class="lbl">A — จุด dv/dt สูง</text>
+          <text x="524" y="160" class="lbl" transform="rotate(90 524 160)">ฉนวนแยก</text>
+          <text x="760" y="178" class="lbl-strong" text-anchor="end">Load</text>
+          <text x="200" y="349" class="lbl" text-anchor="middle">ไปเครื่องวัด EMI</text>
+          <text x="458" y="330" class="lbl">Cp</text>
+          <text x="466" y="345" class="lbl">คาปาซิแตนซ์ปรสิต</text>
+          <text x="118" y="420" class="lbl" fill="var(--ink-muted)">PE / กราวด์เครื่อง (chassis ground)</text>
+          <text x="255" y="215" class="lbl-strong" style="fill:var(--copper)">i_CM</text>
+        </svg>
+        <figcaption>
+          กระแส <b>i_CM</b> ไหลจากจุด A (dv/dt สูง) ผ่านคาปาซิแตนซ์ปรสิต Cp ลงกราวด์เครื่อง แล้ววกกลับเข้าวงจรผ่าน LISN —
+          แรงดันตกคร่อม R=50Ω ของ LISN นี้เองคือค่าที่เครื่องวัด EMI อ่านเป็น "CM noise"
+        </figcaption>
+      </figure>
+
+      <div class="mech-notes">
+        <div class="mech-note">
+          <div class="t">ทำไมต้องเป็นหม้อแปลง</div>
+          <p>ในตัวแปลงแบบแยกทางไฟฟ้า (isolated) แหล่งกำเนิด CM noise หลักมี 2 จุด คือขา drain/collector ของสวิตช์ที่ต่อกับฮีตซิงก์
+          และคาปาซิแตนซ์ระหว่างขดลวดปฐมภูมิ-ทุติยภูมิของหม้อแปลง (inter-winding capacitance) ซึ่งงานวิจัยส่วนใหญ่ในกองนี้ชี้ว่า
+          จุดหลังมีผลมากกว่าเพราะมีค่าคาปาซิแตนซ์สูงกว่าและอยู่ใกล้เอาต์พุตที่มักต่อกราวด์โดยตรง</p>
+        </div>
+        <div class="mech-note">
+          <div class="t">CM ≠ DM</div>
+          <p>Differential-Mode noise ไหลวนระหว่างสาย L กับ N ในทิศทางตรงข้ามกัน แก้ได้ด้วยตัวเก็บประจุ X-cap ธรรมดา
+          ส่วน CM noise ไหลในสาย L และ N ทิศทางเดียวกันแล้ววกผ่านกราวด์ ต้องใช้ Y-cap หรือ CM choke ซึ่งมีข้อจำกัดเรื่องกระแสรั่วไหล —
+          นี่คือเหตุผลที่ CM noise แก้ยากกว่าและเป็นหัวใจของบทความทั้ง 7 ฉบับ</p>
+        </div>
+        <div class="mech-note">
+          <div class="t">สมการตั้งต้น</div>
+          <p class="mono" style="font-size:14px;color:var(--ink)">i_CM = C · dv/dt</p>
+          <p>สมการเดียวนี้อธิบายทุกเทคนิคในกอง — ลด CM noise ได้ 3 ทางเท่านั้น คือลด C, ลด dv/dt, หรือสร้างกระแสอีกทางที่มีค่าเท่ากันแต่ทิศตรงข้ามมาหักล้าง</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 การวัด ================= -->
+  <section id="measure">
+    <div class="head">
+      <div class="eyebrow">02 · การวัดและมาตรฐาน</div>
+      <h2>ทำไมต้องผ่าน 66dBμV ที่ 150kHz</h2>
+      <p class="lede">
+        มาตรฐานอย่าง EN55022 Class B กำหนดเพดานสัญญาณรบกวนที่ยอมให้มีบนสาย AC ในย่าน 150kHz–30MHz
+        สเปกตรัมของตัวแปลงจริงมักมีจุดพีคที่ฮาร์มอนิกของความถี่สวิตชิ่งแหลมทะลุเส้นขีดจำกัดในหลายจุด งานทั้งหมดในกองนี้
+        คือความพยายามกดพีคเหล่านั้นให้ลงมาต่ำกว่าเส้น โดยไม่ต้องพึ่งตัวกรอง EMI ภายนอกขนาดใหญ่
+      </p>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 780 330" role="img" aria-label="กราฟเปรียบเทียบสเปกตรัมสัญญาณรบกวนก่อนและหลังใช้เทคนิคลด CM noise เทียบกับเส้นขีดจำกัด EN55022 Class B">
+        <g stroke="currentColor" stroke-width="1.4" fill="none">
+          <line x1="60" y1="30" x2="60" y2="270"/>
+          <line x1="60" y1="270" x2="730" y2="270"/>
+        </g>
+        <g stroke="var(--border)" stroke-width="1">
+          <line x1="60" y1="107" x2="730" y2="107"/>
+          <line x1="60" y1="184" x2="730" y2="184"/>
+        </g>
+        <text x="30" y="34" class="lbl-mono">90</text>
+        <text x="30" y="111" class="lbl-mono">60</text>
+        <text x="30" y="188" class="lbl-mono">30</text>
+        <text x="30" y="274" class="lbl-mono">0</text>
+        <text x="14" y="150" class="lbl" transform="rotate(-90 14 150)">dBμV</text>
+
+        <text x="60" y="292" class="lbl-mono">150k</text>
+        <text x="210" y="292" class="lbl-mono">500k</text>
+        <text x="296" y="292" class="lbl-mono">1M</text>
+        <text x="497" y="292" class="lbl-mono">5M</text>
+        <text x="583" y="292" class="lbl-mono">10M</text>
+        <text x="715" y="292" class="lbl-mono">30M</text>
+        <text x="395" y="314" class="lbl" text-anchor="middle">ความถี่ (Hz, log scale)</text>
+
+        <!-- limit line -->
+        <polyline points="60,91 210,117 497,117 730,107" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="560" y="100" class="lbl-strong">ขีดจำกัด EN55022 Class B</text>
+
+        <!-- before -->
+        <polyline points="60,132 146,76 210,132 296,61 383,145 497,158 583,170 730,183" fill="none" stroke="var(--bad)" stroke-width="2"/>
+        <circle cx="146" cy="76" r="4" fill="var(--bad)"/>
+        <circle cx="296" cy="61" r="4" fill="var(--bad)"/>
+        <text x="146" y="64" class="lbl-strong" style="fill:var(--bad)" text-anchor="middle">เกินขีดจำกัด</text>
+
+        <!-- after -->
+        <polyline points="60,158 210,163 296,170 383,178 497,183 583,188 730,196" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+
+        <g transform="translate(560,220)">
+          <line x1="0" y1="0" x2="22" y2="0" stroke="var(--bad)" stroke-width="2.4"/>
+          <text x="28" y="4" class="lbl">ก่อนใช้เทคนิคลด CM noise (ตัวอย่างจากบทความ)</text>
+          <line x1="0" y1="22" x2="22" y2="22" stroke="var(--teal)" stroke-width="2.4"/>
+          <text x="28" y="26" class="lbl">หลังใช้เทคนิคลด CM noise</text>
+        </g>
+      </svg>
+      <figcaption>
+        รูปแบบนี้ซ้ำกันในแทบทุกบทความ — Bai et al. (2017) รายงานว่าถอด Y-cap ออกแล้วสัญญาณเกินขีดจำกัดถึง 10–20dB
+        และ Fu et al. (2008) กดสัญญาณลงได้กว่า 30dB ด้วย interleaving สองช่อง
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= 03 แบบจำลอง ================= -->
+  <section id="model">
+    <div class="head">
+      <div class="eyebrow">03 · แบบจำลองรวม</div>
+      <h2>ทุกเทคนิคย่อลงเหลือวงจรเดียว</h2>
+      <p class="lede">
+        Xie (2026) รวมเทคนิคทั้งหมดในกองนี้ให้อยู่ในแบบจำลอง Thevenin เดียว: แหล่งกำเนิดสัญญาณรบกวนสมมูล
+        v<sub>ENS</sub> ต่ออนุกรมกับคาปาซิแตนซ์ปรสิตรวม C<sub>sum</sub> และอิมพีแดนซ์ของ LISN (25Ω) กระแส i_CM ที่วัดได้
+        คือกระแสที่ไหลวนในลูปเดียวนี้ทั้งหมด — การจะลดมันมีอยู่แค่สองทาง
+      </p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <figure class="diagram">
+        <svg viewBox="0 0 340 230" role="img" aria-label="วงจรสมมูลพื้นฐาน แสดงแหล่งกำเนิดสัญญาณรบกวน คาปาซิแตนซ์ปรสิตรวม และอิมพีแดนซ์ LISN ต่อเป็นวงลูปเดียว">
+          <g stroke="currentColor" fill="none" stroke-width="1.6">
+            <line x1="45" y1="40" x2="300" y2="40"/>
+            <line x1="45" y1="180" x2="300" y2="180"/>
+            <line x1="45" y1="40" x2="45" y2="88"/>
+            <line x1="45" y1="132" x2="45" y2="180"/>
+            <circle cx="45" cy="110" r="22"/>
+            <path d="M35 105 q10 -10 20 0" stroke-width="1.2"/>
+            <path d="M35 115 q10 10 20 0" stroke-width="1.2"/>
+            <line x1="300" y1="40" x2="300" y2="90"/>
+            <line x1="300" y1="130" x2="300" y2="180"/>
+            <polyline points="300,90 293,96 307,102 293,108 307,114 293,120 307,126 300,130" stroke-width="1.4"/>
+          </g>
+          <line x1="150" y1="150" x2="190" y2="150" stroke="currentColor" stroke-width="3"/>
+          <line x1="150" y1="158" x2="190" y2="158" stroke="currentColor" stroke-width="3"/>
+          <line x1="170" y1="180" x2="170" y2="158" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="170" y1="150" x2="170" y2="40" stroke="currentColor" stroke-width="1.6"/>
+          <polygon points="196,40 210,34 210,46" fill="var(--copper)"/>
+          <text x="60" y="106" class="lbl-strong">v_ENS</text>
+          <text x="176" y="145" class="lbl-strong">C_sum</text>
+          <text x="308" y="112" class="lbl-strong">25Ω</text>
+          <text x="308" y="126" class="lbl">(LISN)</text>
+          <text x="212" y="30" class="lbl-strong" style="fill:var(--copper)">i_CM</text>
+          <text x="20" y="210" class="lbl">เงื่อนไขหักล้างสมบูรณ์: C_sum → 0 หรือ v_ENS → 0</text>
+        </svg>
+        <figcaption><b>(a) แบบจำลองพื้นฐาน</b> — ลูปเดียวไม่มีการชดเชย สัญญาณรบกวนคือ i_CM × 25Ω ตรง ๆ</figcaption>
+      </figure>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 340 230" role="img" aria-label="วงจรสมมูลที่เพิ่มกิ่งชดเชยแบบขนาน เพื่อสร้างกระแสหักล้าง i_com ที่ไหลสวนทางกับ i_CM">
+          <g stroke="currentColor" fill="none" stroke-width="1.6">
+            <line x1="45" y1="40" x2="300" y2="40"/>
+            <line x1="45" y1="180" x2="300" y2="180"/>
+            <line x1="45" y1="40" x2="45" y2="88"/>
+            <line x1="45" y1="132" x2="45" y2="180"/>
+            <circle cx="45" cy="110" r="22"/>
+            <path d="M35 105 q10 -10 20 0" stroke-width="1.2"/>
+            <path d="M35 115 q10 10 20 0" stroke-width="1.2"/>
+            <line x1="300" y1="40" x2="300" y2="90"/>
+            <line x1="300" y1="130" x2="300" y2="180"/>
+            <polyline points="300,90 293,96 307,102 293,108 307,114 293,120 307,126 300,130" stroke-width="1.4"/>
+          </g>
+          <line x1="80" y1="150" x2="120" y2="150" stroke="currentColor" stroke-width="3"/>
+          <line x1="80" y1="158" x2="120" y2="158" stroke="currentColor" stroke-width="3"/>
+          <line x1="100" y1="180" x2="100" y2="158" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="100" y1="150" x2="100" y2="40" stroke="currentColor" stroke-width="1.6"/>
+          <text x="46" y="145" class="lbl-strong">C_sum</text>
+
+          <g stroke="var(--copper)" fill="none" stroke-width="1.8">
+            <line x1="200" y1="40" x2="200" y2="66"/>
+            <line x1="200" y1="150" x2="200" y2="180"/>
+            <circle cx="200" cy="108" r="20"/>
+            <path d="M191 103 q9 -9 18 0" stroke-width="1.1"/>
+            <path d="M191 113 q9 9 18 0" stroke-width="1.1"/>
+            <line x1="183" y1="72" x2="217" y2="72" stroke-width="2.6"/>
+            <line x1="183" y1="80" x2="217" y2="80" stroke-width="2.6"/>
+            <line x1="200" y1="80" x2="200" y2="88" stroke-width="1.6"/>
+          </g>
+          <polygon points="200,60 194,72 206,72" fill="var(--copper)"/>
+          <text x="210" y="70" class="lbl-strong" style="fill:var(--copper)">i_com</text>
+          <text x="212" y="112" class="lbl-strong" style="fill:var(--copper)">v_com</text>
+          <text x="212" y="128" class="lbl" style="fill:var(--copper)">C_com</text>
+
+          <polygon points="196,40 210,34 210,46" fill="currentColor" opacity=".4"/>
+          <text x="20" y="210" class="lbl">เงื่อนไข: C_com · dv_com/dt = C_sum · dv_ENS/dt</text>
+        </svg>
+        <figcaption><b>(b) เพิ่มกิ่งชดเชยขนาน</b> — หลักการที่ Cochrane et al., Kong &amp; Lee, และ Bai et al. ใช้ร่วมกัน (มีแบบอนุกรมและแบบบริดจ์ Wheatstone เป็นอีก 2 ทางเลือกที่ให้ผลเทียบเท่ากันทางคณิตศาสตร์)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 04 taxonomy ================= -->
+  <section id="taxonomy">
+    <div class="head">
+      <div class="eyebrow">04 · อนุกรมวิธาน</div>
+      <h2>4 กลุ่มเทคนิคที่ครอบคลุมทั้งสาขา</h2>
+      <p class="lede">
+        Xie (2026) จัดกลุ่มเทคนิคทั้งหมดที่เคยตีพิมพ์ออกเป็น 4 กลุ่ม เรียงจาก "แก้ที่ต้นตอ" ไปจนถึง "เพิ่มวงจรมาหักล้าง"
+        อีก 6 บทความในกองนี้คือกรณีศึกษาที่ตกอยู่ในกลุ่มเหล่านี้พอดี
+      </p>
+    </div>
+
+    <figure class="diagram tax-map">
+      <svg viewBox="0 0 960 150" role="img" aria-label="แผนภาพต้นไม้แสดงการแตกแขนงจาก CM Noise Cancellation ไปยัง 4 กลุ่มเทคนิคหลัก">
+        <g stroke="currentColor" stroke-width="1.4" fill="none">
+          <line x1="480" y1="30" x2="480" y2="60"/>
+          <line x1="120" y1="60" x2="840" y2="60"/>
+          <line x1="120" y1="60" x2="120" y2="90"/>
+          <line x1="360" y1="60" x2="360" y2="90"/>
+          <line x1="600" y1="60" x2="600" y2="90"/>
+          <line x1="840" y1="60" x2="840" y2="90"/>
+        </g>
+        <text x="480" y="20" text-anchor="middle" class="lbl-strong">CM Noise Cancellation</text>
+        <g font-family="var(--font-display)" font-weight="600" font-size="13">
+          <text x="120" y="108" text-anchor="middle" style="fill:var(--g1)">01 ลด C ปรสิต</text>
+          <text x="360" y="108" text-anchor="middle" style="fill:var(--g2)">02 ปรับโครงสร้างขดลวด</text>
+          <text x="600" y="108" text-anchor="middle" style="fill:var(--g3)">03 ปรับโครงสร้างวงจร</text>
+          <text x="840" y="108" text-anchor="middle" style="fill:var(--g4)">04 เพิ่มวงจรชดเชย</text>
+        </g>
+        <text x="480" y="135" text-anchor="middle" class="lbl">แก้ที่ต้นตอ (C, dv/dt) ← ────────────────────────── → เพิ่มกระแสมาหักล้างภายหลัง</text>
+      </svg>
+    </figure>
+
+    <div class="tax-grid">
+      <!-- Group 1 -->
+      <div class="tax-card g1">
+        <div class="swatch"></div>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 180 120" role="img" aria-label="แผนภาพย่อ: ลดคาปาซิแตนซ์ปรสิตด้วยการต่อฮีตซิงก์เข้ากราวด์ปฐมภูมิ ตัดเส้นทางคาปาซิแตนซ์เดิม">
+            <g stroke="currentColor" fill="none" stroke-width="1.5">
+              <rect x="60" y="20" width="60" height="16" rx="1"/>
+              <rect x="70" y="36" width="40" height="14"/>
+              <line x1="90" y1="50" x2="90" y2="72"/>
+            </g>
+            <line x1="70" y1="76" x2="110" y2="76" stroke="currentColor" stroke-width="2.4"/>
+            <line x1="70" y1="82" x2="110" y2="82" stroke="currentColor" stroke-width="2.4"/>
+            <line x1="90" y1="82" x2="90" y2="96" stroke="currentColor" stroke-width="1.5"/>
+            <polygon points="90,102 85,93 95,93" fill="currentColor"/>
+            <line x1="30" y1="98" x2="150" y2="98" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="55" y1="76" x2="125" y2="82" stroke="var(--copper)" stroke-width="2.6"/>
+            <text x="90" y="112" text-anchor="middle" class="lbl">C ถูกตัดออก / ลดลง</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="num">01</div>
+          <h3>ลดคาปาซิแตนซ์ปรสิตโดยตรง</h3>
+          <p>แก้ที่ต้นตอของสมการ i=C·dv/dt โดยลด C ให้เหลือน้อยที่สุด เช่น เว้นระยะขดลวด ต่อฮีตซิงก์เข้ากราวด์ปฐมภูมิ หรือจัดวางลายทองแดงใหม่</p>
+          <div class="techs">heatsink-to-PG · non-overlap layout · GCMCC · embedded CY layout</div>
+          <div class="papers">
+            <div class="p-row"><span class="p-name">Pahlevaninezhad et al. 2014</span><span class="p-val">planar EV, 3kW</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="tax-card g2">
+        <div class="swatch"></div>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 180 120" role="img" aria-label="แผนภาพย่อ: หน้าตัดขดลวดหม้อแปลงที่มีชั้นชีลด์แทรกกลางเพื่อกันคาปาซิแตนซ์ปรสิตระหว่างขดปฐมภูมิและทุติยภูมิ">
+            <g stroke="currentColor" fill="none" stroke-width="1.5">
+              <rect x="40" y="24" width="100" height="12"/>
+              <rect x="40" y="40" width="100" height="12"/>
+              <rect x="40" y="68" width="100" height="12"/>
+              <rect x="40" y="84" width="100" height="12"/>
+            </g>
+            <rect x="40" y="54" width="100" height="10" fill="var(--copper)" opacity=".85"/>
+            <line x1="90" y1="98" x2="90" y2="103" stroke="currentColor" stroke-width="1.4"/>
+            <polygon points="90,109 85,100 95,100" fill="currentColor"/>
+            <text x="90" y="117" text-anchor="middle" class="lbl">ชั้นชีลด์ / winding cancellation</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="num">02</div>
+          <h3>ปรับโครงสร้างขดลวดหม้อแปลง</h3>
+          <p>จัดลำดับ/ทิศทาง dv/dt ตามความยาวขดลวดใหม่ หรือแทรกชั้นชีลด์-ขดลวดสมดุล เพื่อให้กระแสที่ไหลผ่านคาปาซิแตนซ์แต่ละคู่หักล้างกันเอง</p>
+          <div class="techs">winding cancellation · shielding · anti-phase / balancing winding</div>
+          <div class="papers">
+            <div class="p-row"><span class="p-name">Kong &amp; Lee 2010</span><span class="p-val">flyback</span></div>
+            <div class="p-row"><span class="p-name">Bai et al. 2017</span><span class="p-val">non-Y-cap</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="tax-card g3">
+        <div class="swatch"></div>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 180 120" role="img" aria-label="แผนภาพย่อ: สองวงจรย่อยทำงานสวนเฟสกัน 180 องศา แล้วผลรวมกระแส CM ที่จุดรวมเป็นศูนย์">
+            <g stroke="currentColor" fill="none" stroke-width="1.5">
+              <rect x="24" y="24" width="52" height="34" rx="2"/>
+              <rect x="24" y="66" width="52" height="34" rx="2"/>
+            </g>
+            <line x1="76" y1="41" x2="112" y2="41" stroke="currentColor" stroke-width="1.4"/>
+            <polygon points="120,41 110,36 110,46" fill="currentColor"/>
+            <line x1="120" y1="83" x2="84" y2="83" stroke="var(--copper)" stroke-width="1.4"/>
+            <polygon points="76,83 86,78 86,88" fill="var(--copper)"/>
+            <text x="46" y="45" text-anchor="middle" class="lbl-mono">0°</text>
+            <text x="46" y="87" text-anchor="middle" class="lbl-mono">180°</text>
+            <circle cx="140" cy="62" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="140" y="66" text-anchor="middle" class="lbl-strong">Σ=0</text>
+            <text x="90" y="112" text-anchor="middle" class="lbl">interleaving / symmetry circuit</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="num">03</div>
+          <h3>ปรับโครงสร้างวงจร</h3>
+          <p>ทำให้วงจรสมมาตร หรือแยกเป็นสองช่องที่ทำงานสวนเฟสกัน 180° เพื่อให้กระแส CM ของสองฝั่งหักล้างกันเองที่จุดรวม โดยไม่ต้องแก้หม้อแปลง</p>
+          <div class="techs">split primary winding · modify rectifier · interleaving · symmetry circuit</div>
+          <div class="papers">
+            <div class="p-row"><span class="p-name">Fu et al. 2008</span><span class="p-val">LLC, &gt;30dB</span></div>
+            <div class="p-row"><span class="p-name">Shoyama et al. 2003</span><span class="p-val">boost, balanced</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 4 -->
+      <div class="tax-card g4">
+        <div class="swatch"></div>
+        <div class="icon-wrap">
+          <svg viewBox="0 0 180 120" role="img" aria-label="แผนภาพย่อ: เส้นสัญญาณหลักมีกิ่งชดเชยเพิ่มขึ้นมาขนานกัน สร้างกระแสหักล้างที่จุดรวม">
+            <line x1="20" y1="60" x2="160" y2="60" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M60 60 Q 90 20 120 60" fill="none" stroke="var(--copper)" stroke-width="1.6" stroke-dasharray="3 4"/>
+            <circle cx="60" cy="60" r="3" fill="currentColor"/>
+            <circle cx="120" cy="60" r="3" fill="currentColor"/>
+            <text x="90" y="30" text-anchor="middle" class="lbl" style="fill:var(--copper)">C_com + v_com</text>
+            <text x="90" y="112" text-anchor="middle" class="lbl">added compensation branch</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="num">04</div>
+          <h3>เพิ่มวงจรชดเชย</h3>
+          <p>ไม่แตะโครงสร้างเดิม แต่เพิ่มขดลวด/ตัวเก็บประจุ/แหล่งจ่ายชดเชยเข้าไปสร้างกระแสสวนทางมาหักล้าง i_CM โดยตรงที่จุดวัด</p>
+          <div class="techs">passive cancellation · CM voltage cancellation · balancing technique · combined method</div>
+          <div class="papers">
+            <div class="p-row"><span class="p-name">Cochrane et al. 2003</span><span class="p-val">10–35dB</span></div>
+            <div class="p-row"><span class="p-name">Bai et al. 2017</span><span class="p-val">balanced winding</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 comparison ================= -->
+  <section id="compare">
+    <div class="head">
+      <div class="eyebrow">05 · ตารางเปรียบเทียบ</div>
+      <h2>ต้นทุน vs ประสิทธิภาพ ของ 14 เทคนิคย่อย</h2>
+      <p class="lede">ดัดแปลงจากตารางเปรียบเทียบของ Xie (2026) — จุดเต็มยิ่งมาก = ยิ่งสูง (ต้นทุน/การสูญเสีย/ความซับซ้อนสูง ไม่ใช่เรื่องดีเสมอไป ส่วนคอลัมน์ขวาสุดยิ่งมากยิ่งดี)</p>
+    </div>
+    <div class="table-scroll">
+      <table class="cmp" id="cmpTable">
+        <thead>
+          <tr>
+            <th>กลุ่ม</th>
+            <th>เทคนิค</th>
+            <th>ต้นทุน</th>
+            <th>การสูญเสียกำลัง</th>
+            <th>ความซับซ้อน</th>
+            <th>ผลลดสัญญาณ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 06 timeline ================= -->
+  <section id="timeline">
+    <div class="head">
+      <div class="eyebrow">06 · ไทม์ไลน์</div>
+      <h2>23 ปีของการพัฒนาเทคนิคเดียวกัน</h2>
+      <p class="lede">จากวงจรสมดุลง่าย ๆ ในปี 2003 มาจนถึงกรอบทฤษฎีรวมในปี 2026 — สีของจุดสอดคล้องกับ 4 กลุ่มเทคนิคด้านบน</p>
+    </div>
+    <figure class="diagram timeline-wrap">
+      <svg viewBox="0 0 1000 260" role="img" aria-label="ไทม์ไลน์บทความ 7 ฉบับตั้งแต่ปี 2003 ถึง 2026 พร้อมเทคนิคหลักและกลุ่มที่สังกัด">
+        <line x1="60" y1="140" x2="940" y2="140" stroke="currentColor" stroke-width="1.6"/>
+        <polygon points="940,140 928,134 928,146" fill="currentColor"/>
+
+        <!-- 2003 pair -->
+        <circle cx="70" cy="140" r="6" style="fill:var(--g3)"/>
+        <line x1="70" y1="134" x2="70" y2="70" stroke="var(--border)"/>
+        <text x="70" y="60" text-anchor="middle" class="lbl-mono">2003</text>
+        <text x="70" y="46" text-anchor="middle" class="lbl-strong">Shoyama</text>
+        <text x="70" y="32" text-anchor="middle" class="lbl">วงจรสมดุล (boost)</text>
+
+        <circle cx="92" cy="140" r="6" style="fill:var(--g4)"/>
+        <line x1="92" y1="146" x2="92" y2="200" stroke="var(--border)"/>
+        <text x="92" y="212" text-anchor="middle" class="lbl-mono">2003</text>
+        <text x="92" y="226" text-anchor="middle" class="lbl-strong">Cochrane</text>
+        <text x="92" y="240" text-anchor="middle" class="lbl">ยกเลิกสัญญาณพาสซีฟ</text>
+
+        <!-- 2008 -->
+        <circle cx="263" cy="140" r="6" style="fill:var(--g3)"/>
+        <line x1="263" y1="146" x2="263" y2="200" stroke="var(--border)"/>
+        <text x="263" y="212" text-anchor="middle" class="lbl-mono">2008</text>
+        <text x="263" y="226" text-anchor="middle" class="lbl-strong">Fu et al.</text>
+        <text x="263" y="240" text-anchor="middle" class="lbl">ชีลด์ + interleaving (LLC)</text>
+
+        <!-- 2010 -->
+        <circle cx="336" cy="140" r="6" style="fill:var(--g2)"/>
+        <line x1="336" y1="134" x2="336" y2="70" stroke="var(--border)"/>
+        <text x="336" y="60" text-anchor="middle" class="lbl-mono">2010</text>
+        <text x="336" y="46" text-anchor="middle" class="lbl-strong">Kong &amp; Lee</text>
+        <text x="336" y="32" text-anchor="middle" class="lbl">โครงสร้างขดลวด</text>
+
+        <!-- 2014 -->
+        <circle cx="482" cy="140" r="6" style="fill:var(--g1)"/>
+        <line x1="482" y1="146" x2="482" y2="200" stroke="var(--border)"/>
+        <text x="482" y="212" text-anchor="middle" class="lbl-mono">2014</text>
+        <text x="482" y="226" text-anchor="middle" class="lbl-strong">Pahlevaninezhad</text>
+        <text x="482" y="240" text-anchor="middle" class="lbl">ฝัง filter ใน planar TX (EV)</text>
+
+        <!-- 2017 -->
+        <circle cx="591" cy="140" r="6" style="fill:var(--g2)"/>
+        <line x1="591" y1="134" x2="591" y2="70" stroke="var(--border)"/>
+        <text x="591" y="60" text-anchor="middle" class="lbl-mono">2017</text>
+        <text x="591" y="46" text-anchor="middle" class="lbl-strong">Bai et al.</text>
+        <text x="591" y="32" text-anchor="middle" class="lbl">ไม่ใช้ Y-cap เลย</text>
+
+        <!-- 2026 review, diamond -->
+        <polygon points="920,140 928,132 936,140 928,148" fill="currentColor"/>
+        <line x1="928" y1="146" x2="928" y2="200" stroke="var(--border)"/>
+        <text x="928" y="212" text-anchor="middle" class="lbl-mono">2026</text>
+        <text x="928" y="226" text-anchor="middle" class="lbl-strong">Xie (review)</text>
+        <text x="928" y="240" text-anchor="middle" class="lbl">กรอบรวม 4 กลุ่มเทคนิค</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- ================= 07 gap ================= -->
+  <section id="gap">
+    <div class="head">
+      <div class="eyebrow">07 · ช่องว่างที่ยังเปิดอยู่</div>
+      <h2>ทุกบทความยืนอยู่บนอุปกรณ์ Si ทั้งหมด</h2>
+      <p class="lede">
+        เมื่อวางบทความทั้ง 7 ฉบับลงบนแกนกำลังไฟฟ้า × ความถี่สวิตชิ่ง จะเห็นว่าไม่มีเล่มไหนใช้อุปกรณ์ wide-bandgap เลย
+        ทิศทางที่เลือกไว้ (flyback GaN charger + หม้อแปลง planar กำลังสูงสำหรับ EV ด้วย SiC/GaN) คือการดันกรอบเดิมไปยังจุดที่ dv/dt สูงกว่าเทคนิคทุกวิธีในกองนี้เคยถูกทดสอบ
+      </p>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 780 470" role="img" aria-label="กราฟกระจายแสดงบทความทั้ง 7 ฉบับตามความถี่สวิตชิ่งและกำลังไฟฟ้า เทียบกับสองจุดที่เสนอในทิศทางวิทยานิพนธ์ซึ่งอยู่ที่ความถี่สูงกว่าเดิม">
+        <g stroke="currentColor" stroke-width="1.4" fill="none">
+          <line x1="60" y1="30" x2="60" y2="400"/>
+          <line x1="60" y1="400" x2="740" y2="400"/>
+        </g>
+        <g stroke="var(--border)" stroke-width="1">
+          <line x1="60" y1="139" x2="740" y2="139"/>
+          <line x1="60" y1="253" x2="740" y2="253"/>
+          <line x1="60" y1="366" x2="740" y2="366"/>
+          <line x1="162" y1="30" x2="162" y2="400"/>
+          <line x1="400" y1="30" x2="400" y2="400"/>
+          <line x1="502" y1="30" x2="502" y2="400"/>
+        </g>
+        <text x="30" y="143" class="lbl-mono">1000W</text>
+        <text x="38" y="257" class="lbl-mono">100W</text>
+        <text x="45" y="370" class="lbl-mono">10W</text>
+        <text x="162" y="416" text-anchor="middle" class="lbl-mono">100k</text>
+        <text x="400" y="416" text-anchor="middle" class="lbl-mono">500k</text>
+        <text x="502" y="416" text-anchor="middle" class="lbl-mono">1M</text>
+        <text x="700" y="416" text-anchor="middle" class="lbl-mono">5M Hz</text>
+        <text x="400" y="440" text-anchor="middle" class="lbl">ความถี่สวิตชิ่ง (log scale)</text>
+
+        <!-- existing papers -->
+        <g fill="var(--ink-muted)">
+          <circle cx="162" cy="312" r="7"/><text x="162" y="298" text-anchor="middle" class="lbl">Shoyama '03</text>
+          <circle cx="176" cy="253" r="7"/><text x="176" y="270" text-anchor="middle" class="lbl">Cochrane '03</text>
+          <circle cx="502" cy="139" r="7"/><text x="502" y="126" text-anchor="middle" class="lbl">Fu et al. '08</text>
+          <circle cx="201" cy="308" r="7"/><text x="201" y="326" text-anchor="middle" class="lbl">Kong&amp;Lee '10</text>
+          <circle cx="265" cy="85" r="7"/><text x="265" y="72" text-anchor="middle" class="lbl">Pahlevaninezhad '14</text>
+          <circle cx="110" cy="366" r="7"/><text x="110" y="382" text-anchor="middle" class="lbl">Bai (flyback) '17</text>
+          <circle cx="249" cy="278" r="7"/><text x="249" y="264" text-anchor="middle" class="lbl">Bai (LLC) '17</text>
+        </g>
+
+        <!-- proposed -->
+        <g fill="var(--copper)">
+          <rect x="598" y="325" width="14" height="14" transform="rotate(45 605 332)"/>
+          <text x="605" y="313" text-anchor="middle" class="lbl-strong" style="fill:var(--copper)">เสนอ: flyback GaN</text>
+          <rect x="420" y="78" width="14" height="14" transform="rotate(45 427 85)"/>
+          <text x="427" y="64" text-anchor="middle" class="lbl-strong" style="fill:var(--copper)">เสนอ: planar EV SiC/GaN</text>
+        </g>
+      </svg>
+      <div class="legend-row">
+        <div class="li"><span class="sw circ"></span> บทความเดิมทั้ง 7 ฉบับ — ใช้ Si MOSFET ทั้งหมด</div>
+        <div class="li"><span class="sw diam"></span> ทิศทางที่เลือกไว้ — GaN/SiC ที่ความถี่สูงกว่าทุกกรณีเดิม</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ================= 08 glossary ================= -->
+  <section id="glossary">
+    <div class="head">
+      <div class="eyebrow">08 · อภิธานศัพท์</div>
+      <h2>คำที่เจอซ้ำในทุกบทความ</h2>
+    </div>
+    <dl class="glossary">
+      <div class="g-item"><dt>CM / DM</dt><dd>Common-Mode / Differential-Mode — สองรูปแบบการไหลของสัญญาณรบกวนบนสายไฟ AC ทิศทางเดียวกันผ่านกราวด์ (CM) กับวนระหว่างสาย (DM)</dd></div>
+      <div class="g-item"><dt>dv/dt</dt><dd>อัตราการเปลี่ยนแปลงแรงดันต่อเวลาที่จุดสวิตชิ่ง ยิ่งสูง (เช่นในอุปกรณ์ GaN/SiC) ยิ่งสร้าง CM noise มาก</dd></div>
+      <div class="g-item"><dt>LISN</dt><dd>Line Impedance Stabilization Network — วงจรที่แทรกระหว่างแหล่งจ่ายกับอุปกรณ์ทดสอบ เพื่อกำหนดอิมพีแดนซ์คงที่และดึงสัญญาณรบกวนไปวัด</dd></div>
+      <div class="g-item"><dt>Y-cap / X-cap</dt><dd>ตัวเก็บประจุกรองสัญญาณ Y-cap ต่อระหว่างสายไฟกับกราวด์ (กรอง CM แต่เสี่ยงกระแสรั่วไหล) X-cap ต่อระหว่างสาย L กับ N (กรอง DM)</dd></div>
+      <div class="g-item"><dt>SEP</dt><dd>Static Electric Potential point — จุดบนขดลวดที่มีศักย์ไฟฟ้าคงที่ จำเป็นต้องมีจึงจะใช้เทคนิค winding cancellation ได้ (full-bridge converter ส่วนใหญ่ไม่มีจุดนี้)</dd></div>
+      <div class="g-item"><dt>AEP</dt><dd>Average Electric Potential — ศักย์ไฟฟ้าเฉลี่ยตลอดความยาวขดลวด ใช้เทียบว่าขดลวดสองชั้นจะหักล้างกระแส CM กันได้หรือไม่</dd></div>
+      <div class="g-item"><dt>ENS</dt><dd>Equivalent Noise Source — แบบจำลอง Thevenin ที่รวมแหล่งกำเนิดสัญญาณรบกวนทั้งหมดในวงจรให้เหลือแหล่งเดียว</dd></div>
+      <div class="g-item"><dt>Leakage current</dt><dd>กระแสรั่วไหลผ่าน Y-cap ลงกราวด์ผู้ใช้ ถูกจำกัดเข้มงวดในอุปกรณ์การแพทย์ (&lt;100µA) และเครื่องชาร์จบางแบรนด์ที่ห้ามใช้ Y-cap เลย</dd></div>
+    </dl>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="sources">
+      <b>แหล่งอ้างอิงทั้ง 7 ฉบับ</b> (โฟลเดอร์ Thesis, ไม่รวม Text_Book) — Shoyama, Li &amp; Ninomiya (2003) · Cochrane, Chen &amp; Boroyevic (2003) · Fu, Kong, Wang, Lee &amp; Xu (2008) · Kong &amp; Lee (2010) · Pahlevaninezhad, Hamza &amp; Jain (2014) · Bai, Yang, Zhang, Li, Chen &amp; Hu (2017) · Xie (2026, review)
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var GROUPS = {
+    1: {label:'01 ลด Cp', color:'var(--g1)'},
+    2: {label:'02 โครงสร้างขดลวด', color:'var(--g2)'},
+    3: {label:'03 โครงสร้างวงจร', color:'var(--g3)'},
+    4: {label:'04 วงจรชดเชย', color:'var(--g4)'}
+  };
+  var ROWS = [
+    [1,'ต่อฮีตซิงก์เข้ากราวด์ปฐมภูมิ (Connect heatsink to PG)',1,0,1,1],
+    [1,'Non-overlapped winding structure',3,0,1,1],
+    [1,'Generalized CM current cancellation (GCMCC)',2,0,3,3],
+    [2,'Winding cancellation',2,1,3,2],
+    [2,'Shielding technique',3,1,2,2],
+    [2,'Anti-phase winding',2,0,3,2],
+    [2,'Balancing winding',2,0,3,3],
+    [3,'Splitting the primary winding',2,1,3,2],
+    [3,'Modify secondary rectifier &amp; filter',1,1,3,2],
+    [3,'Interleaving',5,5,2,4],
+    [3,'Symmetry circuit',4,5,2,4],
+    [4,'Balancing technique',2,1,3,3],
+    [4,'Passive cancellation method',2,1,2,3],
+    [4,'CM voltage cancellation method',3,3,2,3],
+    [4,'Combined method',3,3,5,5]
+  ];
+  function dots(n, good){
+    var out = '<span class="dots' + (good ? ' good' : '') + '">';
+    for (var i=1;i<=5;i++){ out += '<i class="' + (i<=n?'on':'') + '"></i>'; }
+    return out + '</span>';
+  }
+  var tbody = document.querySelector('#cmpTable tbody');
+  var html = '';
+  ROWS.forEach(function(r){
+    var g = GROUPS[r[0]];
+    html += '<tr>' +
+      '<td class="group-tag" style="color:' + g.color + '">' + g.label + '</td>' +
+      '<td class="name">' + r[1] + '</td>' +
+      '<td>' + dots(r[2], false) + '</td>' +
+      '<td>' + dots(r[3], false) + '</td>' +
+      '<td>' + dots(r[4], false) + '</td>' +
+      '<td>' + dots(r[5], true) + '</td>' +
+    '</tr>';
+  });
+  tbody.innerHTML = html;
+})();
+</script>
+
+</body></html>

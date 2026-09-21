@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# เก็บในเครื่องเท่านั้น ไม่ขึ้น GitHub
+artifacts.local.json
+src/assessment/
