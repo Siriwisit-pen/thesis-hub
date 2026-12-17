@@ -32,6 +32,20 @@ web/
 
 ตรวจรายการโดยไม่ build: `python build.py --check`
 
+## ชุดส่วนตัว (ไม่ขึ้นเว็บสาธารณะ)
+
+หน้าส่วนตัวของงานไม่อยู่ใน `pages.json` และไม่อยู่ใน `docs/`
+รายการของหน้าเหล่านั้นอยู่ใน `pages.private.json` ซึ่งอยู่ใน `.gitignore` พร้อมการจัดเป็นบท (`chapters`) และป้าย `note`
+ที่หัวหน้า (`old` แผนเดิม, `latest` ฉบับล่าสุด, `info` หมายเหตุ) ที่ใส่ตอน build โดยไม่แก้ไฟล์ต้นฉบับ
+
+```bash
+python build.py --private      # สร้างทุกหน้าลง docs-private/ (อยู่ใน .gitignore)
+python build.py --private --check
+```
+
+`python build.py` และ `publish.bat` สร้างเฉพาะชุดสาธารณะลง `docs/` เหมือนเดิม จึงไม่มีทางพาหน้าส่วนตัวขึ้น GitHub
+เมื่อจะดูชุดส่วนตัว ให้เปิด `docs-private/` ด้วย `python -m http.server --directory docs-private`
+
 ## ข้อควรรู้
 
 - เว็บนี้เป็นสาธารณะ ทุกหน้าใส่ `noindex` ซึ่งลดโอกาสถูกค้นเจอ แต่ไม่ได้กันคนที่มีลิงก์

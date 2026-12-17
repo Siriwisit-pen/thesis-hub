@@ -5,8 +5,13 @@ Reads pages.json, wraps each source page in a real HTML skeleton (artifact
 files are fragments: no doctype, charset or viewport), adds a slim navigation
 bar, and writes the whole site to docs/ for GitHub Pages.
 
-    python build.py            # build docs/
+    python build.py            # build docs/ (เว็บสาธารณะ ไม่มีหน้า private)
     python build.py --check    # validate pages.json and sources only
+    python build.py --private  # ชุดส่วนตัว: ทุกหน้า จัดเป็นบท ลง docs-private/ (ไม่ขึ้น git)
+
+หน้าที่มี "private": true หรือ "hub": false จะไม่อยู่ใน docs/ เลย
+ชุดส่วนตัวใช้ "chapters" กับ "chapter"/"chapter_order" ของแต่ละหน้าแทน categories
+และแสดง "note" (ป้ายบอกว่าแผนเก่าหรือฉบับล่าสุด) ที่หัวหน้า
 
 Standard library only.
 """
@@ -18,7 +23,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "docs"
+PRIVATE = "--private" in sys.argv
+OUT = ROOT / ("docs-private" if PRIVATE else "docs")
 MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -37,8 +43,31 @@ def thai_date(iso):
 
 cfg = json.loads((ROOT / "pages.json").read_text(encoding="utf-8"))
 site = cfg["site"]
+if PRIVATE:
+    # ชุดส่วนตัว: รวมข้อมูลจาก pages.private.json (อยู่ใน .gitignore) แล้วจัดเรียงเป็นบทแทนหมวด
+    ov_path = ROOT / "pages.private.json"
+    if not ov_path.is_file():
+        sys.exit("ไม่พบ pages.private.json ซึ่งเป็นข้อมูลเฉพาะชุดส่วนตัว (ไม่ได้อยู่ใน git)")
+    ov = json.loads(ov_path.read_text(encoding="utf-8"))
+    by_slug_cfg = {p["slug"]: p for p in cfg["pages"]}
+    for slug, patch in ov.get("overrides", {}).items():
+        by_slug_cfg[slug].update(patch)
+    cfg["pages"] += ov.get("pages", [])
+    cfg["categories"] = ov["chapters"]
+    for p in cfg["pages"]:
+        if "chapter" in p:
+            p["category"], p["order"] = p["chapter"], p["chapter_order"]
+    site["title"] += " · ส่วนตัว"
 cat_ids = [c["id"] for c in cfg["categories"]]
 cat_by_id = {c["id"]: c for c in cfg["categories"]}
+
+
+def included(p):
+    """หน้านี้อยู่ในชุดที่กำลังสร้างหรือไม่"""
+    if PRIVATE:
+        return "chapter" in p
+    return p.get("hub", True) and not p.get("private", False)
+
 
 errors = []
 seen = set()
@@ -46,9 +75,9 @@ for p in cfg["pages"]:
     if p["slug"] in seen:
         errors.append(f"slug ซ้ำ: {p['slug']}")
     seen.add(p["slug"])
-    if p["category"] not in cat_by_id:
-        errors.append(f"{p['slug']}: ไม่มีหมวด '{p['category']}' ใน categories")
-    if not (ROOT / p["src"]).is_file():
+    if included(p) and p["category"] not in cat_by_id:
+        errors.append(f"{p['slug']}: ไม่มีหมวดหรือบท '{p['category']}'")
+    if included(p) and not (ROOT / p["src"]).is_file():
         errors.append(f"{p['slug']}: ไม่พบไฟล์ {p['src']}")
 if errors:
     print("ผิดพลาด:\n  " + "\n  ".join(errors))
@@ -56,16 +85,19 @@ if errors:
 
 # Pages on the hub, in reading order: category order first, then page order.
 hub_pages = sorted(
-    [p for p in cfg["pages"] if p.get("hub", True)],
+    [p for p in cfg["pages"] if included(p)],
     key=lambda p: (cat_ids.index(p["category"]), p["order"]),
 )
 by_slug = {p["slug"]: p for p in hub_pages}
 for i, p in enumerate(hub_pages):
     p["_prev"] = hub_pages[i - 1] if i > 0 else None
     p["_next"] = hub_pages[i + 1] if i < len(hub_pages) - 1 else None
+if PRIVATE:
+    site["updated"] = max(p["updated"] for p in hub_pages)
 
 if "--check" in sys.argv:
-    print(f"ตรวจแล้ว: {len(cfg['pages'])} หน้าในรายการ, {len(hub_pages)} หน้าขึ้นเว็บ")
+    mode = "ชุดส่วนตัว" if PRIVATE else "เว็บสาธารณะ"
+    print(f"ตรวจแล้ว ({mode}): {len(cfg['pages'])} หน้าในรายการ, {len(hub_pages)} หน้าอยู่ในชุดนี้")
     sys.exit(0)
 
 # ---------------------------------------------------------------- chrome injected into each page
@@ -84,6 +116,17 @@ HUB_CSS = """
 .hub-bar .hub-pn .w{display:none}
 @media (max-width:720px){.hub-bar .hub-cat,.hub-bar .hub-pn .t{display:none}.hub-bar .hub-pn .w{display:inline}}
 @media print{.hub-bar{display:none}}
+"""
+
+# ป้ายสถานะ (แผนเดิม/ฉบับล่าสุด) ใช้เฉพาะชุดส่วนตัว เพื่อให้ผลลัพธ์ชุดสาธารณะไม่เปลี่ยน
+if PRIVATE:
+    HUB_CSS += r"""
+.hub-note{box-sizing:border-box;margin:0;padding:10px 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));background:#fbefe0;border-bottom:1px solid #e8cfae;color:#40301f;font:500 14.5px/1.7 "IBM Plex Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.hub-note.latest{background:#e3f1ee;border-bottom-color:#b9d9d3;color:#1d3a35}
+.hub-note b{font-weight:600;margin-right:6px}
+.hub-note a{color:#8f3f10;font:inherit;text-decoration:underline}
+.hub-note.latest a{color:#0d5a50}
+@media print{.hub-note{display:none}}
 """
 
 RESET_CSS = (
@@ -113,9 +156,25 @@ def bar(page, position):
     )
 
 
+NOTE_LABEL = {"old": "แผนเดิม", "latest": "ฉบับล่าสุด", "info": "หมายเหตุ"}
+
+
+def note_html(page):
+    """ป้ายสถานะที่หัวหน้า (เฉพาะชุดส่วนตัว เพราะลิงก์ไปหน้า private ไม่มีในเว็บสาธารณะ)"""
+    n = page.get("note")
+    if not (PRIVATE and n):
+        return ""
+    kind = n.get("kind", "info")
+    links = " · ".join(
+        f'<a href="../{esc(s)}/">{esc(by_slug[s]["title"])}</a>' for s in n.get("see", []) if s in by_slug
+    )
+    links = f" ดูต่อที่ {links}" if links else ""
+    return f'<div class="hub-note {esc(kind)}" role="note"><b>{NOTE_LABEL.get(kind, "หมายเหตุ")}</b>{esc(n["text"])}{links}</div>'
+
+
 def build_page(page):
     src = (ROOT / page["src"]).read_text(encoding="utf-8")
-    top, bottom = bar(page, "top"), bar(page, "bottom")
+    top, bottom = bar(page, "top") + note_html(page), bar(page, "bottom")
     robots = '<meta name="robots" content="noindex, nofollow">'
 
     if re.match(r"\s*<!doctype", src, re.I):
@@ -231,7 +290,7 @@ for child in OUT.iterdir():
     '<meta name="robots" content="noindex"><title>ไม่พบหน้านี้</title>'
     '<style>body{font:16px/1.7 system-ui,sans-serif;margin:0;padding:48px 20px;max-width:560px;margin-inline:auto}'
     'a{color:#a4501a}</style></head><body><h1>ไม่พบหน้านี้</h1>'
-    '<p><a href="/thesis-hub/">กลับไปหน้ารวม</a></p></body></html>',
+    f'<p><a href="{"./" if PRIVATE else "/thesis-hub/"}">กลับไปหน้ารวม</a></p></body></html>',
     encoding="utf-8",
 )
 
@@ -243,7 +302,9 @@ for p in hub_pages:
     (d / "index.html").write_text(text, encoding="utf-8")
     print(f"{p['slug']:26s} {p['category']:11s} {len(text.encode('utf-8')) // 1024:>6d}KB")
 
-skipped = [p["slug"] for p in cfg["pages"] if not p.get("hub", True)]
+skipped = [p["slug"] for p in cfg["pages"] if not included(p)]
 print(f"\nสร้างเสร็จ: {len(hub_pages)} หน้า + หน้าแรก -> {OUT.relative_to(ROOT)}/")
+if PRIVATE:
+    print("ชุดส่วนตัว: docs-private/ อยู่ใน .gitignore ห้ามนำขึ้น GitHub Pages")
 if skipped:
-    print("ไม่ขึ้นเว็บ (hub:false): " + ", ".join(skipped))
+    print("ไม่อยู่ในชุดนี้: " + ", ".join(skipped))

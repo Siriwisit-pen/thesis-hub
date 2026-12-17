@@ -4,3 +4,15 @@ __pycache__/
 # เก็บในเครื่องเท่านั้น ไม่ขึ้น GitHub
 artifacts.local.json
 src/assessment/
+
+# ชุดส่วนตัว (python build.py --private) และต้นฉบับของหน้าที่ไม่ขึ้นเว็บสาธารณะ
+docs-private/
+src/simulation/
+src/experiment/
+pages.private.json
+# หน้าใน proposal/ ขึ้นเว็บสาธารณะเฉพาะที่ยกเว้นไว้ด้านล่างนี้ (ถ้าจะเพิ่มหน้าสาธารณะใหม่ ให้เพิ่มบรรทัด ! ของหน้านั้น)
+src/proposal/*
+!src/proposal/thesis-topic.html
+
+# สคริปต์และข้อมูลที่ใช้สร้างหน้าส่วนตัว เก็บในเครื่องเท่านั้น
+private/
